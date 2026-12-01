@@ -34,6 +34,9 @@ export const offerPagesEn = {
     "Sign in to keep this offer and be told shortly before it ends.",
   "offerPage.save.savedHint":
     "Saved. We will let you know shortly before it ends.",
+  "offerPage.save.hintOpen": "Saved offers are kept in your account.",
+  "offerPage.save.hintOpenSignedOut": "Sign in to keep this offer.",
+  "offerPage.save.savedHintOpen": "Saved to your account.",
   "offerPage.save.outcomeSaved": "Offer saved to your account.",
   "offerPage.save.outcomeRemoved": "Offer removed from your saved list.",
   "offerPage.save.outcomeGone":
@@ -103,6 +106,9 @@ export const offerPagesCy: Record<keyof typeof offerPagesEn, string> = {
     "Mewngofnodwch i gadw’r cynnig hwn a chael gwybod ychydig cyn iddo ddod i ben.",
   "offerPage.save.savedHint":
     "Wedi’i gadw. Byddwn yn rhoi gwybod i chi ychydig cyn iddo ddod i ben.",
+  "offerPage.save.hintOpen": "Cedwir cynigion yn eich cyfrif.",
+  "offerPage.save.hintOpenSignedOut": "Mewngofnodwch i gadw’r cynnig hwn.",
+  "offerPage.save.savedHintOpen": "Wedi’i gadw yn eich cyfrif.",
   "offerPage.save.outcomeSaved": "Cadwyd y cynnig yn eich cyfrif.",
   "offerPage.save.outcomeRemoved": "Tynnwyd y cynnig o’ch rhestr a gadwyd.",
   "offerPage.save.outcomeGone":
