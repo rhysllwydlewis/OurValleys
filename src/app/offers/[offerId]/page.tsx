@@ -349,10 +349,22 @@ export default async function OfferPage({ params, searchParams }: PageProps) {
             {offer.ended ? null : (
               <p className={styles.by} lang={lang}>
                 {isSaved
-                  ? t("offerPage.save.savedHint")
+                  ? t(
+                      offer.endsAt
+                        ? "offerPage.save.savedHint"
+                        : "offerPage.save.savedHintOpen",
+                    )
                   : userId
-                    ? t("offerPage.save.hint")
-                    : t("offerPage.save.hintSignedOut")}
+                    ? t(
+                        offer.endsAt
+                          ? "offerPage.save.hint"
+                          : "offerPage.save.hintOpen",
+                      )
+                    : t(
+                        offer.endsAt
+                          ? "offerPage.save.hintSignedOut"
+                          : "offerPage.save.hintOpenSignedOut",
+                      )}
               </p>
             )}
           </div>
