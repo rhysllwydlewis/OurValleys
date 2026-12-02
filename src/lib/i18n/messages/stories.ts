@@ -15,6 +15,7 @@ export const storiesEn = {
   "stories.share": "Share this story",
   "stories.placeLink": "More about {place}",
   "stories.allNews": "All local news",
+  "stories.regionalNews": "Regional headlines from Wales",
   "stories.moreTitle": "More local stories",
   "stories.notFoundTitle": "Story not found",
   "stories.notFoundDescription":
@@ -41,6 +42,8 @@ export const storiesEn = {
   "stories.archiveEmptyTitle": "No stories here yet",
   "stories.archiveEmptyBody":
     "Nothing has been published for this selection. Try all places, or check back soon.",
+  "stories.archiveEmptyAllBody":
+    "No local stories have been published yet. Check back soon.",
   "stories.archiveUnavailableTitle": "Stories could not be loaded",
   "stories.archiveUnavailableBody":
     "Something went wrong reading the archive. Please try again in a few minutes.",
@@ -66,6 +69,7 @@ export const storiesCy: Record<keyof typeof storiesEn, string> = {
   "stories.share": "Rhannu'r stori hon",
   "stories.placeLink": "Mwy am {place}",
   "stories.allNews": "Holl newyddion lleol",
+  "stories.regionalNews": "Penawdau rhanbarthol o Gymru",
   "stories.moreTitle": "Mwy o straeon lleol",
   "stories.notFoundTitle": "Heb ddod o hyd i'r stori",
   "stories.notFoundDescription":
@@ -92,6 +96,8 @@ export const storiesCy: Record<keyof typeof storiesEn, string> = {
   "stories.archiveEmptyTitle": "Dim straeon yma eto",
   "stories.archiveEmptyBody":
     "Nid oes dim wedi'i gyhoeddi ar gyfer y dewis hwn. Rhowch gynnig ar bob lle, neu dewch yn ôl yn fuan.",
+  "stories.archiveEmptyAllBody":
+    "Nid oes straeon lleol wedi'u cyhoeddi eto. Dewch yn ôl yn fuan.",
   "stories.archiveUnavailableTitle": "Nid oedd modd llwytho'r straeon",
   "stories.archiveUnavailableBody":
     "Aeth rhywbeth o'i le wrth ddarllen yr archif. Rhowch gynnig arall arni ymhen ychydig funudau.",

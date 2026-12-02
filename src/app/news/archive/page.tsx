@@ -74,7 +74,7 @@ export default async function StoryArchivePage({
             <p>{t("stories.archiveIntro")}</p>
             <div className={styles.links}>
               <Link className="text-link" href="/news">
-                {t("stories.allNews")}
+                {t("stories.regionalNews")}
               </Link>
               <a className="text-link" href="/news/feed.xml">
                 {t("stories.feedLink")}
@@ -117,7 +117,11 @@ export default async function StoryArchivePage({
           ) : archive.stories.length === 0 ? (
             <section className={`${styles.state} ov-glass`}>
               <h2>{t("stories.archiveEmptyTitle")}</h2>
-              <p>{t("stories.archiveEmptyBody")}</p>
+              <p>
+                {placeSlug === null
+                  ? t("stories.archiveEmptyAllBody")
+                  : t("stories.archiveEmptyBody")}
+              </p>
             </section>
           ) : (
             <>

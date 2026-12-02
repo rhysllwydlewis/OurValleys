@@ -117,7 +117,7 @@ export function StoryArticle({
               {labels.placeLink}
             </Link>
           ) : null}
-          <Link className="button" href="/news">
+          <Link className="button" href="/news/archive">
             {labels.allNews}
           </Link>
           {shareUrl ? (
