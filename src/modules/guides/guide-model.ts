@@ -53,6 +53,17 @@ export function readingTimeLabel(minutes: number): string {
   return `${minutes} minute read`;
 }
 
+/**
+ * The reading time is stored as English text. When a Welsh reader meets a guide
+ * that has no Welsh version, the generated "N minute read" label is the site's
+ * own wording, not the guide's, so it is shown in Welsh. Any hand-written label
+ * is left exactly as the editor wrote it.
+ */
+export function welshReadingTimeLabel(label: string): string {
+  const match = /^(\d+) minutes? read$/.exec(label.trim());
+  return match ? `${match[1]} munud o ddarllen` : label;
+}
+
 export const readinessLimits = {
   minSections: 3,
   minSummary: 40,

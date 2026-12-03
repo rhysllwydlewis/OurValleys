@@ -5,7 +5,7 @@ import { getDatabase } from "@/lib/database/client";
 import { place } from "@/lib/database/schema/business";
 import { guide, guideTranslation } from "@/lib/database/schema/guides";
 import type { Locale } from "@/lib/i18n/config";
-import { relatedGuides } from "./guide-model";
+import { relatedGuides, welshReadingTimeLabel } from "./guide-model";
 import { guidePictureColumns, toGuidePicture } from "./guide-picture";
 import type { GuidePictureView } from "./guide-picture-model";
 import { parseStoredSections } from "./shared";
@@ -129,7 +129,10 @@ function toPublicGuide(
     title: text.title,
     summary: text.summary,
     area: welsh ? welsh.areaLabel : english.areaLabel,
-    readingTime: text.readingTime,
+    readingTime:
+      locale === "cy"
+        ? welshReadingTimeLabel(text.readingTime)
+        : text.readingTime,
     authorName: row.authorName,
     sponsorshipDisclosure: text.sponsorshipDisclosure,
     sections: text.sections,

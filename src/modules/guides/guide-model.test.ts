@@ -5,6 +5,7 @@ import {
   describeGuideIssues,
   estimateReadingMinutes,
   readingTimeLabel,
+  welshReadingTimeLabel,
   relatedGuides,
   sectionAnchor,
   splitParagraphs,
@@ -69,6 +70,11 @@ describe("reading time", () => {
       }),
     ).toBe(3);
     expect(readingTimeLabel(4)).toBe("4 minute read");
+    expect(welshReadingTimeLabel("4 minute read")).toBe("4 munud o ddarllen");
+    expect(welshReadingTimeLabel("1 minute read")).toBe("1 munud o ddarllen");
+    expect(welshReadingTimeLabel("About ten minutes")).toBe(
+      "About ten minutes",
+    );
   });
 });
 
