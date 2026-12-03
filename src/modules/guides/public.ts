@@ -21,6 +21,8 @@ export type PublicGuide = {
   summary: string;
   area: string;
   readingTime: string;
+  /** The language of `readingTime`, which can be Welsh even when the guide text is English. */
+  readingTimeLocale: "en" | "cy";
   authorName: string;
   sponsorshipDisclosure: string | null;
   sections: readonly PublicGuideSection[];
@@ -123,16 +125,18 @@ function toPublicGuide(
         )
       : null;
   const text = welsh ?? english;
+  const readingTime =
+    locale === "cy"
+      ? welshReadingTimeLabel(text.readingTime)
+      : text.readingTime;
   return {
     id: row.id,
     slug: row.slug,
     title: text.title,
     summary: text.summary,
     area: welsh ? welsh.areaLabel : english.areaLabel,
-    readingTime:
-      locale === "cy"
-        ? welshReadingTimeLabel(text.readingTime)
-        : text.readingTime,
+    readingTime: readingTime,
+    readingTimeLocale: welsh || readingTime !== text.readingTime ? "cy" : "en",
     authorName: row.authorName,
     sponsorshipDisclosure: text.sponsorshipDisclosure,
     sections: text.sections,

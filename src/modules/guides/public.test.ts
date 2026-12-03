@@ -9,6 +9,7 @@ function guide(overrides: Record<string, unknown>): PublicGuide {
     summary: "S",
     area: "Rhondda",
     readingTime: "3 min",
+    readingTimeLocale: "en",
     authorName: "A",
     sponsorshipDisclosure: null,
     sections: [],
