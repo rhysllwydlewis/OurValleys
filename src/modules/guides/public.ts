@@ -5,7 +5,7 @@ import { getDatabase } from "@/lib/database/client";
 import { place } from "@/lib/database/schema/business";
 import { guide, guideTranslation } from "@/lib/database/schema/guides";
 import type { Locale } from "@/lib/i18n/config";
-import { relatedGuides } from "./guide-model";
+import { relatedGuides, welshReadingTimeLabel } from "./guide-model";
 import { guidePictureColumns, toGuidePicture } from "./guide-picture";
 import type { GuidePictureView } from "./guide-picture-model";
 import { parseStoredSections } from "./shared";
@@ -21,6 +21,8 @@ export type PublicGuide = {
   summary: string;
   area: string;
   readingTime: string;
+  /** The language of `readingTime`, which can be Welsh even when the guide text is English. */
+  readingTimeLocale: "en" | "cy";
   authorName: string;
   sponsorshipDisclosure: string | null;
   sections: readonly PublicGuideSection[];
@@ -123,13 +125,18 @@ function toPublicGuide(
         )
       : null;
   const text = welsh ?? english;
+  const readingTime =
+    locale === "cy"
+      ? welshReadingTimeLabel(text.readingTime)
+      : text.readingTime;
   return {
     id: row.id,
     slug: row.slug,
     title: text.title,
     summary: text.summary,
     area: welsh ? welsh.areaLabel : english.areaLabel,
-    readingTime: text.readingTime,
+    readingTime: readingTime,
+    readingTimeLocale: welsh || readingTime !== text.readingTime ? "cy" : "en",
     authorName: row.authorName,
     sponsorshipDisclosure: text.sponsorshipDisclosure,
     sections: text.sections,

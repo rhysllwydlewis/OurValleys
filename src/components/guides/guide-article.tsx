@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ShareControl } from "@/components/share-control";
 import { sectionAnchor, splitParagraphs } from "@/modules/guides/guide-model";
 import type { GuideSection } from "@/modules/guides/shared";
+import { guideContentLang } from "@/modules/guides/welsh";
 import { GuideImage } from "./guide-image";
 import type { GuideCardMedia, GuideHeroPicture } from "./guide-media";
 import styles from "./guide-article.module.css";
@@ -52,6 +53,8 @@ export type GuideArticleGuide = {
   summary: string;
   area: string;
   readingTime: string;
+  /** The language of `readingTime`, when given. */
+  readingTimeLocale?: "en" | "cy";
   authorName: string;
   sponsorshipDisclosure: string | null;
   sections: readonly GuideSection[];
@@ -64,6 +67,7 @@ export type GuideArticleRelated = {
   summary: string;
   area: string;
   readingTime: string;
+  readingTimeLocale?: "en" | "cy";
   /** The language this card's text is in, when it differs from the article's. */
   lang?: string;
   /** A decorative picture for the card: the guide's own or a stock one. */
@@ -148,7 +152,16 @@ export function GuideArticle({
         <p className={styles.lead}>{guide.summary}</p>
         <ul className={styles.meta}>
           <li className="tag">{guide.area}</li>
-          <li className="tag">{guide.readingTime}</li>
+          <li
+            className="tag"
+            lang={
+              guide.readingTimeLocale
+                ? guideContentLang(guide.readingTimeLocale)
+                : undefined
+            }
+          >
+            {guide.readingTime}
+          </li>
           <li className="tag" lang={lang}>
             {labels.by}
           </li>
@@ -323,7 +336,16 @@ export function GuideArticle({
                       className={styles.relatedMeta}
                       lang={item.lang ?? contentLang}
                     >
-                      {item.area} · {item.readingTime}
+                      {item.area} ·{" "}
+                      <span
+                        lang={
+                          item.readingTimeLocale
+                            ? guideContentLang(item.readingTimeLocale)
+                            : undefined
+                        }
+                      >
+                        {item.readingTime}
+                      </span>
                     </p>
                     <h3 lang={item.lang ?? contentLang}>
                       <Link href={`/guides/${item.slug}` as Route}>

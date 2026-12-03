@@ -85,7 +85,7 @@ function GuideCard({
           {guide.summary}
         </p>
         <p className={styles.meta}>
-          <span lang={guideContentLang(guide.contentLocale)}>
+          <span lang={guideContentLang(guide.readingTimeLocale)}>
             {guide.readingTime}
           </span>{" "}
           · {t("guidesx.by", { author: guide.authorName })}
@@ -256,7 +256,9 @@ export default async function GuidesPage({
                         </span>
                       ) : null}
                       <p className={styles.meta}>
-                        <span lang={guideContentLang(featured.contentLocale)}>
+                        <span
+                          lang={guideContentLang(featured.readingTimeLocale)}
+                        >
                           {featured.readingTime}
                         </span>{" "}
                         · {t("guidesx.by", { author: featured.authorName })}
