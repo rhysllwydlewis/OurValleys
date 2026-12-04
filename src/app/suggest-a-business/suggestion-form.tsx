@@ -65,6 +65,18 @@ export function SuggestionForm({
         <p className="eyebrow">{t("formsCommon.thankYou")}</p>
         <h2>{t("suggest.sentTitle")}</h2>
         <p>{t("suggest.sentBody")}</p>
+        <div className="actions">
+          <button
+            className="button primary"
+            type="button"
+            onClick={() => setOutcome("idle")}
+          >
+            {t("suggest.another")}
+          </button>
+          <Link className="button" href="/businesses">
+            {t("suggest.back")}
+          </Link>
+        </div>
       </div>
     );
   }

@@ -21,6 +21,7 @@ export const formsEn = {
   "suggest.sentTitle": "Your suggestion has been received.",
   "suggest.sentBody":
     "An OurValleys reviewer will look at it. Nothing is published automatically and the business is not contacted on your behalf.",
+  "suggest.another": "Suggest another business",
   "suggest.name": "Business name",
   "suggest.place": "Town or village",
   "suggest.category": "What kind of business? (optional)",
@@ -246,6 +247,7 @@ export const formsCy: Record<keyof typeof formsEn, string> = {
   "suggest.sentTitle": "Rydym wedi cael eich awgrym.",
   "suggest.sentBody":
     "Bydd adolygydd OurValleys yn edrych arno. Ni chaiff dim ei gyhoeddi’n awtomatig ac nid oes cysylltu â’r busnes ar eich rhan.",
+  "suggest.another": "Awgrymu busnes arall",
   "suggest.name": "Enw’r busnes",
   "suggest.place": "Tref neu bentref",
   "suggest.category": "Pa fath o fusnes? (dewisol)",
