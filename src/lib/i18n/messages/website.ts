@@ -172,7 +172,7 @@ export const websiteEn = {
   "site.page.notFoundEyebrow": "Business not found",
   "site.page.notFoundTitle": "This published business page does not exist.",
   "site.page.notFoundBody":
-    "It may be unpublished, archived or the address may be incorrect. We never expose draft or restricted records through this route.",
+    "The business may be unpublished or archived, this page may have nothing to show yet, or the address may be incorrect. Draft and private records are never shown here.",
   "site.page.browsePublished": "Browse published businesses",
 
   "contactPage.metaTitle": "Contact {business}",
@@ -400,7 +400,7 @@ export const websiteCy: Record<keyof typeof websiteEn, string> = {
   "site.page.notFoundTitle":
     "Nid yw tudalen y busnes cyhoeddedig hwn yn bodoli.",
   "site.page.notFoundBody":
-    "Efallai ei fod heb ei gyhoeddi, wedi’i archifo neu fod y cyfeiriad yn anghywir. Nid ydym byth yn datgelu cofnodion drafft neu gyfyngedig drwy’r llwybr hwn.",
+    "Efallai bod y busnes heb ei gyhoeddi neu wedi’i archifo, efallai nad oes dim i’w ddangos ar y dudalen hon eto, neu fod y cyfeiriad yn anghywir. Ni ddangosir cofnodion drafft na phreifat byth yma.",
   "site.page.browsePublished": "Pori busnesau cyhoeddedig",
 
   "contactPage.metaTitle": "Cysylltu â {business}",
