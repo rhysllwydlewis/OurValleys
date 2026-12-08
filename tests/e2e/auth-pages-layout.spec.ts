@@ -48,6 +48,11 @@ test("registration shows its form with the verification note, or the closed noti
       page.getByRole("button", { name: "Create your free account" }),
     ).toBeVisible();
     await expect(page.getByRole("note")).toContainText("verification link");
+    await expect(
+      page
+        .getByRole("note")
+        .getByRole("link", { name: "read the privacy notice" }),
+    ).toHaveAttribute("href", "/policies/privacy");
   } else {
     // Registration is closed until email sending is configured.
     await expect(page.getByRole("note")).toContainText("does not require");

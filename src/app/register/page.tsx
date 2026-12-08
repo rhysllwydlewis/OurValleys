@@ -76,7 +76,11 @@ export default async function RegisterPage({
         <>
           <RegisterForm idPrefix="register-page" />
           <p className={styles.notice} role="note">
-            {t("auth.register.verifyNote")}
+            {t("auth.register.verifyNote")} {t("auth.register.privacyBefore")}{" "}
+            <Link href="/policies/privacy">
+              {t("auth.register.privacyLink")}
+            </Link>
+            .
           </p>
         </>
       ) : (
