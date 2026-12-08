@@ -313,6 +313,9 @@ export const en = {
   "auth.register.termsLink": "OurValleys terms of use",
   "auth.register.marketing":
     "Send me occasional OurValleys product news. I can opt out at any time.",
+  "auth.register.privacyBefore":
+    "Our privacy notice explains how we look after your details:",
+  "auth.register.privacyLink": "read the privacy notice",
   "auth.register.creating": "Creating your account…",
   "auth.register.submit": "Create your free account",
   "auth.forgot.metaTitle": "Reset your password",
