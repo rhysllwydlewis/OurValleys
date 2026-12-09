@@ -1159,6 +1159,28 @@ h3 {
   margin-top: 0;
 }
 
+.enquiry-form {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+/* The grid gap now spaces the fields, so the checkboxes drop their own
+   margins and the submit button keeps its natural width. */
+.enquiry-form .checkbox-field {
+  margin: 0;
+}
+
+.enquiry-form .button {
+  justify-self: start;
+}
+
+.business-qr-page .business-breadcrumb {
+  max-width: 54rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .report-form {
   display: grid;
   gap: 1.15rem;
