@@ -80,7 +80,11 @@ export function EnquiryForm({
   }
 
   return (
-    <form onSubmit={submit} aria-busy={status === "submitting"}>
+    <form
+      className="enquiry-form"
+      onSubmit={submit}
+      aria-busy={status === "submitting"}
+    >
       <div className="field">
         <label htmlFor="enquiry-kind">{t("enquiry.kind")}</label>
         <select id="enquiry-kind" name="kind" defaultValue={defaultKind}>
