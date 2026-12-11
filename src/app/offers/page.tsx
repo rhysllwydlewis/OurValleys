@@ -258,7 +258,11 @@ export default async function OffersPage({
           </section>
         ) : result.offers.length === 0 ? (
           <section className="state-panel" aria-live="polite" lang={lang}>
-            <p className="eyebrow">{t("offers.emptyEyebrow")}</p>
+            <p className="eyebrow">
+              {filters.when || hasOfferFilters(filters)
+                ? t("offers.emptyFilteredEyebrow")
+                : t("offers.emptyEyebrow")}
+            </p>
             <h2>
               {filters.when
                 ? t("offersx.emptyWeek")

@@ -408,6 +408,7 @@ export const cy: Record<MessageKey, string> = {
     "Methwyd cysylltu â’r gwasanaeth digwyddiadau. Mae darganfod busnesau a lleoedd yn dal ar gael wrth iddo wella.",
   "events.returnHome": "Dychwelyd i’r hafan",
   "events.emptyEyebrow": "Datblygu’r ymdriniaeth leol",
+  "events.emptyFilteredEyebrow": "Dim digwyddiadau’n cyfateb",
   "events.emptyFiltered":
     "Nid oes digwyddiadau ar ddod yn cyfateb i’r hidlwyr hyn.",
   "events.emptyNone": "Nid oes digwyddiadau ar ddod wedi’u cyhoeddi eto.",
@@ -1401,6 +1402,7 @@ export const cy: Record<MessageKey, string> = {
     "Ni ellid cyrraedd y gwasanaeth cynigion. Mae darganfod busnesau a lleoedd yn dal ar gael tra bydd yn gwella.",
   "offers.returnHome": "Yn ôl i’r hafan",
   "offers.emptyEyebrow": "Datblygu darpariaeth leol",
+  "offers.emptyFilteredEyebrow": "Dim cynigion yn cyfateb",
   "offers.emptyFiltered":
     "Nid oes cynigion cyfredol yn cyfateb i’r hidlyddion hyn.",
   "offers.emptyNone": "Nid oes cynigion wedi’u cyhoeddi eto.",

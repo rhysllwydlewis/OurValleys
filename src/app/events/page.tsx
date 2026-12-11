@@ -659,7 +659,11 @@ export default async function EventsPage({
           </section>
         ) : result.events.length === 0 ? (
           <section className="state-panel" aria-live="polite" lang={lang}>
-            <p className="eyebrow">{t("events.emptyEyebrow")}</p>
+            <p className="eyebrow">
+              {day || activeFilters.length > 0
+                ? t("events.emptyFilteredEyebrow")
+                : t("events.emptyEyebrow")}
+            </p>
             <h2>
               {day
                 ? t("eventsx.pickedDayEmpty", {
