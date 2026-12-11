@@ -74,6 +74,9 @@ test("a day with nothing offers a way forward", async ({ page }) => {
   await page.getByRole("link", { name: "Next 30 days" }).click();
   await expect(page).toHaveURL(/when=month/);
   await expect(page.getByText("No upcoming events match")).toBeVisible();
+  // A filtered empty state must not blame coverage for what a filter caused.
+  await expect(page.getByText("No matching events")).toBeVisible();
+  await expect(page.getByText("Developing local coverage")).toHaveCount(0);
 });
 
 test("an invalid day is ignored rather than breaking the page", async ({

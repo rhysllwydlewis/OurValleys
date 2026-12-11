@@ -400,6 +400,7 @@ export const en = {
     "The event service could not be reached. Business and place discovery remain available while it recovers.",
   "events.returnHome": "Return home",
   "events.emptyEyebrow": "Developing local coverage",
+  "events.emptyFilteredEyebrow": "No matching events",
   "events.emptyFiltered": "No upcoming events match these filters.",
   "events.emptyNone": "No upcoming events are published yet.",
   "events.emptyBody":
@@ -1376,6 +1377,7 @@ export const en = {
     "The offers service could not be reached. Business and place discovery remain available while it recovers.",
   "offers.returnHome": "Return home",
   "offers.emptyEyebrow": "Developing local coverage",
+  "offers.emptyFilteredEyebrow": "No matching offers",
   "offers.emptyFiltered": "No current offers match these filters.",
   "offers.emptyNone": "No offers are published yet.",
   "offers.emptyBody":
