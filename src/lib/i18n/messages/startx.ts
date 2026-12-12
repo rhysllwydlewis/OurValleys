@@ -124,7 +124,7 @@ export const startxEn = {
   "startx.claim.notYoursCta": "Start a separate listing",
   "startx.claim.signInTitle": "Sign in to send your request",
   "startx.claim.signInBody":
-    "You need an account so we know who to reply to. Sign in or create a free account (it takes a minute), then come back to this page to send your claim.",
+    "You need an account so we know who to reply to. Sign in, or create a free account and verify your email address. Then return to this page to send your claim.",
   "startx.claim.signInCta": "Sign in",
   "startx.claim.registerCta": "Create a free account",
   "startx.claim.reasonHint":
