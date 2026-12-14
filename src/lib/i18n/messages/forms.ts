@@ -112,6 +112,9 @@ export const formsEn = {
     "Corrections go to the business first, so the people who know it best can update it. Anything disputed can be passed to an OurValleys reviewer.",
   "report.email": "Your email (optional)",
   "report.emailPlaceholder": "Only if you'd like a reply",
+  "report.emailPrivacyBefore":
+    "We use your email only to reply about this report.",
+  "report.emailPrivacyLink": "Read the privacy notice",
   "report.submit": "Send report",
 
   "claim.metaTitle": "Claim a business",
@@ -340,6 +343,9 @@ export const formsCy: Record<keyof typeof formsEn, string> = {
     "Mae cywiriadau’n mynd at y busnes yn gyntaf, fel y gall y bobl sy’n ei adnabod orau ei ddiweddaru. Gellir pasio unrhyw beth dadleuol i adolygydd OurValleys.",
   "report.email": "Eich e-bost (dewisol)",
   "report.emailPlaceholder": "Dim ond os hoffech ateb",
+  "report.emailPrivacyBefore":
+    "Rydym yn defnyddio eich e-bost i ateb am yr adroddiad hwn yn unig.",
+  "report.emailPrivacyLink": "Darllenwch yr hysbysiad preifatrwydd",
   "report.submit": "Anfon yr adroddiad",
 
   "claim.metaTitle": "Hawlio busnes",
