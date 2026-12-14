@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { useT } from "@/lib/i18n/client";
 import type { MessageKey } from "@/lib/i18n/translate";
 
@@ -117,6 +118,10 @@ export function ContentReportForm({
           onChange={(event) => setEmail(event.target.value)}
           placeholder={t("report.emailPlaceholder")}
         />
+        <p className="field-help">
+          {t("report.emailPrivacyBefore")}{" "}
+          <Link href="/policies/privacy">{t("report.emailPrivacyLink")}</Link>
+        </p>
       </div>
       {outcome === "error" || outcome === "rate_limited" ? (
         <p className="field-error" role="alert">
