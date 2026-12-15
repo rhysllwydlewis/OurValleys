@@ -28,7 +28,7 @@ Deliberately not carried over, because none of it exists on OurValleys: the mark
 | Accessibility: automated checks run on key pages with every change                                          | `@axe-core/playwright` in the browser specs (`tests/e2e`, for example `account-extra-sections.spec.ts`), run in CI                           |
 | Accessibility: reduced motion, display settings, keyboard map                                               | `prefers-reduced-motion` in the stylesheets; `src/app/display/`; `tests/e2e/valleys-map.spec.ts`                                             |
 | Accessibility: no independent audit yet                                                                     | true; none has been commissioned                                                                                                             |
-| England and Wales law; Consumer Rights Act 2015; liability not limited where the law forbids it             | the owner's Event-Flow.co.uk terms use the same; the cap applies to business use only, which keeps the consumer position clear                     |
+| England and Wales law; Consumer Rights Act 2015; liability not limited where the law forbids it             | the owner's Event-Flow.co.uk terms use the same; the cap applies to business use only, which keeps the consumer position clear               |
 
 ## 3. Commitments the wording makes (so the owner can keep them)
 
