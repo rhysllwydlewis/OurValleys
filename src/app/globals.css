@@ -553,6 +553,10 @@ h3 {
   margin: 0 0 2.5rem;
 }
 
+.state-panel .filter-row {
+  margin: 1rem 0;
+}
+
 .filter-row__label {
   color: var(--muted-ink);
   font-size: 0.82rem;
