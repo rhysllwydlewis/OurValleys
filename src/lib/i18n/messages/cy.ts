@@ -321,8 +321,8 @@ export const cy: Record<MessageKey, string> = {
   "auth.register.marketing":
     "Anfonwch newyddion cynnyrch OurValleys ataf o bryd i’w gilydd. Gallaf ddewis peidio ar unrhyw adeg.",
   "auth.register.privacyBefore":
-    "Mae ein hysbysiad preifatrwydd yn egluro sut rydym yn gofalu am eich manylion:",
-  "auth.register.privacyLink": "darllenwch yr hysbysiad preifatrwydd",
+    "Gallwch ddarllen sut rydym yn gofalu am eich manylion yn ein",
+  "auth.register.privacyLink": "hysbysiad preifatrwydd",
   "auth.register.creating": "Yn creu eich cyfrif…",
   "auth.register.submit": "Crëwch eich cyfrif am ddim",
   "auth.forgot.metaTitle": "Ailosod eich cyfrinair",

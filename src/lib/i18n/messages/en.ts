@@ -314,8 +314,8 @@ export const en = {
   "auth.register.marketing":
     "Send me occasional OurValleys product news. I can opt out at any time.",
   "auth.register.privacyBefore":
-    "Our privacy notice explains how we look after your details:",
-  "auth.register.privacyLink": "read the privacy notice",
+    "You can read how we look after your details in our",
+  "auth.register.privacyLink": "privacy notice",
   "auth.register.creating": "Creating your account…",
   "auth.register.submit": "Create your free account",
   "auth.forgot.metaTitle": "Reset your password",
