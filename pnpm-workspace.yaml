@@ -44,10 +44,11 @@ overrides:
   # PostCSS's transitive dependency source-map-js <1.2.2 is affected by
   # GHSA-68fv-2mgg-jv7q (event-loop denial of service).
   source-map-js: "1.2.2"
-  # vitest's transitive dependency vite 8.1.5 is affected by GHSA-587h-7wmj-h5pm
-  # (launch-editor existence check bypass on Windows); fixed in 8.1.6. Test
-  # toolchain only.
-  vite: "8.1.6"
+  # vitest's transitive dependency vite <8.1.7 is affected by GHSA-587h-7wmj-h5pm
+  # (launch-editor existence check bypass on Windows) and GHSA-p4f5-76q4-ffq7
+  # (network-exposed dev server permits remote code execution); fixed in 8.1.7.
+  # Test toolchain only.
+  vite: "8.1.7"
   # better-auth and its adapters resolve zod <4.6.6, affected by GHSA-mrhx-c7xc-m3w5
   # (memory exhaustion validating oversized constrained collections).
   zod: "4.6.7"
