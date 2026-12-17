@@ -49,9 +49,7 @@ test("registration shows its form with the verification note, or the closed noti
     ).toBeVisible();
     await expect(page.getByRole("note")).toContainText("verification link");
     await expect(
-      page
-        .getByRole("note")
-        .getByRole("link", { name: "read the privacy notice" }),
+      page.getByRole("note").getByRole("link", { name: "privacy notice" }),
     ).toHaveAttribute("href", "/policies/privacy");
   } else {
     // Registration is closed until email sending is configured.
