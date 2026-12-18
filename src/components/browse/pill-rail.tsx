@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Route } from "next";
 import styles from "./browse.module.css";
+import { PillRailList } from "./pill-rail-list";
 
 export type PillRailItem = {
   key: string;
@@ -24,7 +25,7 @@ export function PillRail({
   if (items.length === 0) return null;
   return (
     <nav aria-label={label}>
-      <ul className={styles.rail}>
+      <PillRailList className={styles.rail}>
         {items.map((item) => (
           <li key={item.key}>
             <Link
@@ -45,7 +46,7 @@ export function PillRail({
             </Link>
           </li>
         ))}
-      </ul>
+      </PillRailList>
     </nav>
   );
 }
