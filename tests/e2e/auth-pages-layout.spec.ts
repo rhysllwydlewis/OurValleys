@@ -60,11 +60,23 @@ test("registration shows its form with the verification note, or the closed noti
   }
 });
 
-test("an expired reset link explains itself and offers a fresh one", async ({
+test("an expired reset link explains itself and never leads to a dead end", async ({
   page,
 }) => {
+  await page.goto("/forgot-password");
+  const recoveryOpen = (await page.getByLabel("Email address").count()) > 0;
   await page.goto("/reset-password");
-  await expect(page.getByRole("note")).toContainText("no longer valid");
-  await page.getByRole("link", { name: "Request a new link" }).click();
-  await expect(page).toHaveURL(/\/forgot-password/);
+  if (recoveryOpen) {
+    await expect(page.getByRole("note")).toContainText("no longer valid");
+    await page.getByRole("link", { name: "Request a new link" }).click();
+    await expect(page).toHaveURL(/\/forgot-password/);
+  } else {
+    // Email sending is off: do not offer a fresh link that cannot be sent.
+    await expect(page.getByRole("note")).toContainText("not available");
+    await expect(
+      page.getByRole("link", { name: "Request a new link" }),
+    ).toHaveCount(0);
+    await page.getByRole("link", { name: "Back to sign in" }).click();
+    await expect(page).toHaveURL(/\/login/);
+  }
 });

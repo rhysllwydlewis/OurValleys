@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
+import { isRegistrationOpen } from "@/lib/email";
 import { LOCALE_DETAILS } from "@/lib/i18n/config";
 import { getTranslator } from "@/lib/i18n/server";
 import {
@@ -29,6 +30,9 @@ export default async function ResetPasswordPage({
   const params = await searchParams;
   const token = typeof params.token === "string" ? params.token : "";
   const isInvalidLink = !token || params.error === "INVALID_TOKEN";
+  // While email delivery is off, a fresh link cannot be requested, so do not
+  // send people to a page that says recovery is unavailable.
+  const canRequestNewLink = isRegistrationOpen();
 
   return (
     <AuthShell
@@ -40,7 +44,7 @@ export default async function ResetPasswordPage({
       lead={isInvalidLink ? undefined : t("auth.reset.lead")}
       actions={
         <>
-          {isInvalidLink ? (
+          {isInvalidLink && canRequestNewLink ? (
             <Link className={styles.primary} href="/forgot-password">
               {t("auth.reset.requestNew")}
             </Link>
@@ -57,7 +61,9 @@ export default async function ResetPasswordPage({
     >
       {isInvalidLink ? (
         <p className={styles.notice} role="note">
-          {t("auth.reset.invalid")}
+          {canRequestNewLink
+            ? t("auth.reset.invalid")
+            : t("auth.forgot.closed")}
         </p>
       ) : (
         <ResetPasswordForm idPrefix="reset-page" token={token} />
