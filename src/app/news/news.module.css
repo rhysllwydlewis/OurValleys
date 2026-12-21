@@ -735,7 +735,7 @@
 
 @media (max-width: 38rem) {
   .page {
-    width: min(100% - 1.25rem, var(--ov-content));
+    width: min(100% - 2rem, var(--ov-content));
     padding-top: 2rem;
   }
 
