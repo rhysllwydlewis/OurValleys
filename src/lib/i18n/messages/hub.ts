@@ -165,7 +165,7 @@ export const hubEn = {
   "hub.profile.back": "Back to overview",
   "hub.profile.progress": "{done} of {total} steps drafted",
   "hub.profile.published":
-    "Your approved profile is already live. Edits here stay private until you submit them.",
+    "Your approved profile is already live. Changes to your details, services and hours are saved privately and do not change the live page; sending them for review is not available yet. Practical details for residents show as soon as you save them.",
 } as const;
 
 export const hubCy = {
@@ -331,5 +331,5 @@ export const hubCy = {
   "hub.profile.back": "Yn ôl i’r trosolwg",
   "hub.profile.progress": "{done} o {total} cam wedi’u drafftio",
   "hub.profile.published":
-    "Mae’ch proffil cymeradwy eisoes yn fyw. Mae golygiadau yma’n aros yn breifat nes i chi eu cyflwyno.",
+    "Mae’ch proffil cymeradwy eisoes yn fyw. Caiff newidiadau i’ch manylion, gwasanaethau ac oriau eu cadw’n breifat heb newid y dudalen fyw; nid yw’n bosibl eu hanfon i’w hadolygu eto. Mae manylion ymarferol i drigolion yn ymddangos cyn gynted ag y byddwch yn eu cadw.",
 } as const satisfies Record<keyof typeof hubEn, string>;

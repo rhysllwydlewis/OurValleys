@@ -538,7 +538,7 @@ export const en = {
   "dash.hero.eyebrow": "Your business dashboard",
   "dash.hero.fallbackTitle": "Your business",
   "dash.hero.leadPublished":
-    "Your approved profile is already live in local discovery. Edits on the Profile tab stay private until you submit and a reviewer approves them.",
+    "Your approved profile is already live in local discovery. On the Profile tab, changes to your details, services and hours are saved privately and do not change the live page; sending them for review is not available yet. Practical details for residents show as soon as you save them.",
   "dash.hero.leadDraft":
     "Complete one structured profile and use it across discovery, your generated website and future resident journeys. Draft changes stay controlled; publication can be reviewed, scheduled or postponed.",
   "dash.progress.published": "{done} of {total} draft edit steps updated",
@@ -798,7 +798,7 @@ export const en = {
   "dash.hours.eyebrow": "Step 4 · Opening hours",
   "dash.hours.title": "When you’re open",
   "dash.hours.note":
-    "Set your regular weekly hours. Exceptions for specific dates arrive in a later build phase.",
+    "Set your regular weekly hours. Add closures or changed hours for particular dates in the next step.",
   "dash.hours.closed": "Closed",
   "dash.hours.openingTime": "{day} opening time",
   "dash.hours.closingTime": "{day} closing time",
@@ -808,7 +808,7 @@ export const en = {
   "dash.exceptional.eyebrow": "Step 5 · Date exceptions",
   "dash.exceptional.title": "Exceptional opening hours",
   "dash.exceptional.note":
-    "Add closures or changed hours for bank holidays, seasonal dates and one-off events. These remain draft data until a later publication step.",
+    "Add closures or changed hours for bank holidays, seasonal dates and one-off events. They are saved with your private draft.",
   "dash.exceptional.conflictBody":
     "Another section was saved after this page loaded. Reload the latest version before saving these exceptions.",
   "dash.exceptional.empty":
@@ -1985,7 +1985,7 @@ export const en = {
   "preview.designPhotos": "Design & photos",
   "preview.completeTitle": "Core preview complete.",
   "preview.completeBody":
-    "Review the website across desktop and mobile before using the controlled publishing workflow.",
+    "Check how the website looks on both a computer and a phone.",
   "preview.progressTitle": "Preview in progress.",
   "preview.progressBody":
     "Complete {missing} before this website is ready for publication review. Honest placeholders remain visible until then.",

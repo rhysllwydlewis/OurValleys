@@ -548,7 +548,7 @@ export const cy: Record<MessageKey, string> = {
   "dash.hero.eyebrow": "Dangosfwrdd eich busnes",
   "dash.hero.fallbackTitle": "Eich busnes",
   "dash.hero.leadPublished":
-    "Mae eich proffil cymeradwy eisoes yn fyw mewn darganfod lleol. Mae golygiadau ar y tab Proffil yn aros yn breifat nes i chi eu cyflwyno a bod adolygydd yn eu cymeradwyo.",
+    "Mae eich proffil cymeradwy eisoes yn fyw mewn darganfod lleol. Ar y tab Proffil, caiff newidiadau i’ch manylion, gwasanaethau ac oriau eu cadw’n breifat heb newid y dudalen fyw; nid yw’n bosibl eu hanfon i’w hadolygu eto. Mae manylion ymarferol i drigolion yn ymddangos cyn gynted ag y byddwch yn eu cadw.",
   "dash.hero.leadDraft":
     "Cwblhewch un proffil strwythuredig a’i ddefnyddio ar draws darganfod, eich gwefan a gynhyrchwyd a theithiau preswylwyr yn y dyfodol. Mae newidiadau drafft yn cael eu rheoli; gellir adolygu, trefnu neu ohirio cyhoeddi.",
   "dash.progress.published":
@@ -811,7 +811,7 @@ export const cy: Record<MessageKey, string> = {
   "dash.hours.eyebrow": "Cam 4 · Oriau agor",
   "dash.hours.title": "Pryd rydych ar agor",
   "dash.hours.note":
-    "Gosodwch eich oriau wythnosol arferol. Daw eithriadau ar gyfer dyddiadau penodol mewn cyfnod adeiladu diweddarach.",
+    "Gosodwch eich oriau wythnosol arferol. Ychwanegwch ddyddiau cau neu oriau gwahanol ar gyfer dyddiadau penodol yn y cam nesaf.",
   "dash.hours.closed": "Ar gau",
   "dash.hours.openingTime": "{day}: amser agor",
   "dash.hours.closingTime": "{day}: amser cau",
@@ -821,7 +821,7 @@ export const cy: Record<MessageKey, string> = {
   "dash.exceptional.eyebrow": "Cam 5 · Eithriadau dyddiad",
   "dash.exceptional.title": "Oriau agor eithriadol",
   "dash.exceptional.note":
-    "Ychwanegwch gau neu oriau wedi’u newid ar gyfer gwyliau banc, dyddiadau tymhorol a digwyddiadau untro. Mae’r rhain yn parhau’n ddata drafft tan gam cyhoeddi diweddarach.",
+    "Ychwanegwch gau neu oriau wedi’u newid ar gyfer gwyliau banc, dyddiadau tymhorol a digwyddiadau untro. Cânt eu cadw gyda’ch drafft preifat.",
   "dash.exceptional.conflictBody":
     "Cadwyd adran arall ar ôl i’r dudalen hon lwytho. Ail-lwythwch y fersiwn ddiweddaraf cyn cadw’r eithriadau hyn.",
   "dash.exceptional.empty":
@@ -2031,7 +2031,7 @@ export const cy: Record<MessageKey, string> = {
   "preview.designPhotos": "Dylunio a lluniau",
   "preview.completeTitle": "Rhagolwg craidd wedi’i gwblhau.",
   "preview.completeBody":
-    "Adolygwch y wefan ar benbwrdd a ffôn symudol cyn defnyddio’r llif cyhoeddi rheoledig.",
+    "Gwiriwch sut mae’r wefan yn edrych ar gyfrifiadur ac ar ffôn.",
   "preview.progressTitle": "Rhagolwg ar y gweill.",
   "preview.progressBody":
     "Cwblhewch {missing} cyn i’r wefan hon fod yn barod ar gyfer adolygiad cyhoeddi. Mae dalfannau gonest yn parhau i fod yn weladwy tan hynny.",
