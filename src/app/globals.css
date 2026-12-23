@@ -773,6 +773,12 @@ h3 {
   max-width: 42rem;
 }
 
+/* Loose controls between stacked state panels share the panels' centred column. */
+.state-panel-column {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
 .skeleton-card {
   min-height: 22rem;
   margin-top: 1.25rem;

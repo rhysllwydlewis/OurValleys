@@ -239,7 +239,8 @@
 @media (max-width: 640px) {
   .actions :global(.button),
   .actions form,
-  .actions form :global(.button) {
+  .actions form :global(.button),
+  .actions :global(.share-control) {
     width: 100%;
   }
 }

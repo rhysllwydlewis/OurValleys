@@ -246,7 +246,7 @@ export default async function EventDetailPage({ params }: PageProps) {
               </div>
             </section>
 
-            <div lang={lang}>
+            <div className="state-panel-column" lang={lang}>
               <ShareControl
                 title={result.event.title}
                 url={new URL(
@@ -269,7 +269,7 @@ export default async function EventDetailPage({ params }: PageProps) {
               returnTo={`/events/${result.event.id}`}
             />
 
-            <p>
+            <p className="state-panel-column">
               <Link href={`/report/event/${result.event.id}` as Route}>
                 <span lang={lang}>{t("eventDetail.report")}</span>
               </Link>
