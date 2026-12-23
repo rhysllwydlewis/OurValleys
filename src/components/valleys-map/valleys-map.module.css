@@ -643,6 +643,23 @@
   text-transform: uppercase;
   color: var(--ov-ink-muted);
   cursor: pointer;
+  gap: var(--ov-space-2);
+}
+
+/* inline-flex removes the native disclosure marker, so draw an explicit one;
+   without it the collapsed picker (the phone default) reads as a static label. */
+.valleySummary::-webkit-details-marker {
+  display: none;
+}
+
+.valleySummary::after {
+  content: "+" / "";
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.valleyDetails[open] > .valleySummary::after {
+  content: "–" / "";
 }
 
 .valleySummary:focus-visible {
