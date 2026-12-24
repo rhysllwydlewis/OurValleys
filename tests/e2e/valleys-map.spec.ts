@@ -735,6 +735,7 @@ test.describe("valleys map", () => {
       });
       const size = (await map.boundingBox())!;
       expect(size.height).toBeGreaterThan(size.width);
+      await expect(page.getByText("Swipe the map sideways")).toBeVisible();
       const neath = page.getByRole("button", { name: /^Neath: / });
       await expect(neath).toHaveAttribute("aria-pressed", "true");
       const box = (await neath.boundingBox())!;

@@ -18,6 +18,7 @@ export const mapEn = {
   "map.mapLabel": "Map of places in the South Wales Valleys",
   "map.mapHint":
     "Use the Tab key to move between places and Enter to choose one. Zoom with the buttons, then drag or use the arrow keys to move around.",
+  "map.mapSwipeHint": "Swipe the map sideways to see places off the edge.",
   "map.placeLabel": "{place}: {count} local businesses",
   "map.placeLabelOne": "{place}: 1 local business",
   "map.placeLabelNone": "{place}: no listed businesses yet",
@@ -101,6 +102,8 @@ export const mapCy: Record<keyof typeof mapEn, string> = {
   "map.mapLabel": "Map o lefydd yng Nghymoedd De Cymru",
   "map.mapHint":
     "Defnyddiwch fysell Tab i symud rhwng llefydd ac Enter i ddewis un. Chwyddwch â’r botymau, yna llusgwch neu defnyddiwch y bysellau saeth i symud o gwmpas.",
+  "map.mapSwipeHint":
+    "Swipiwch y map i’r ochr i weld llefydd sydd y tu hwnt i’r ymyl.",
   "map.placeLabel": "{place}: {count} busnes lleol",
   "map.placeLabelOne": "{place}: 1 busnes lleol",
   "map.placeLabelNone": "{place}: dim busnesau wedi’u rhestru eto",

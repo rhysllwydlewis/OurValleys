@@ -1401,6 +1401,7 @@ export function ValleysMap({
           ) : null}
         </ul>
         <p id="valleys-map-hint" className={styles.hint}>
+          <span className={styles.swipeHint}>{t("map.mapSwipeHint")} </span>
           {t("map.mapHint")}
         </p>
         <p className={styles.attribution}>{t("map.attribution")}</p>
