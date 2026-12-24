@@ -497,6 +497,18 @@
   font-size: 0.85rem;
 }
 
+/* Only the taller phone map opens part-way across the Valleys, so only
+   there is there anything to swipe to before zooming. */
+.swipeHint {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .swipeHint {
+    display: inline;
+  }
+}
+
 .attribution {
   margin: var(--ov-space-1) var(--ov-space-1) 0;
   color: var(--ov-ink-muted);

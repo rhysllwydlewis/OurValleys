@@ -46,6 +46,7 @@ import {
   ancestorsOf,
   descendantsOf,
   displayName,
+  isLocality,
 } from "@/modules/reference-data/place-tree";
 import {
   getPlaceBySlug,
@@ -137,7 +138,7 @@ export default async function PlacePage({ params }: PageProps) {
     eventsResult,
     guidesResult,
     placeStories,
-    nearbyPlaces,
+    placesByDistance,
     tree,
     categoryRows,
     valleysMap,
@@ -150,7 +151,9 @@ export default async function PlacePage({ params }: PageProps) {
     listPublicEvents({ place: selectedPlace.slug, page: 1, locale }),
     listPublicGuidesForPlace(selectedPlace.id, 3, locale),
     listPublishedStoriesForPlace(selectedPlace.id, locale, 3),
-    listNearbyPlaces(selectedPlace.id, 4, { localitiesOnly: true }),
+    listNearbyPlaces(selectedPlace.id, Number.MAX_SAFE_INTEGER, {
+      localitiesOnly: true,
+    }),
     loadPlaceTree(),
     listCategoriesWithPublishedBusinesses({
       placeSlug: selectedPlace.slug,
@@ -188,8 +191,16 @@ export default async function PlacePage({ params }: PageProps) {
   const trail = tree && placeNode ? ancestorsOf(tree, placeNode.id) : [];
   const inside =
     tree && placeNode ? (tree.childrenOf.get(placeNode.id) ?? []) : [];
-  const insideCount =
-    tree && placeNode ? descendantsOf(tree, placeNode.id).length : 0;
+  const within = tree && placeNode ? descendantsOf(tree, placeNode.id) : [];
+  const insideCount = within.length;
+  // Valleys are groupings, so the "Places inside" figure counts towns and
+  // villages only, the same way the /places directory does.
+  const insidePlaceCount = within.filter(isLocality).length;
+  // A town already inside this area is not "nearby": it is listed above.
+  const withinSlugs = new Set(within.map((node) => node.slug));
+  const nearbyPlaces = placesByDistance
+    .filter((nearby) => !withinSlugs.has(nearby.slug))
+    .slice(0, 4);
   const businessTotal = result.state === "ready" ? result.total : 0;
   const offerTotal = offersResult.state === "ready" ? offersResult.total : 0;
   const eventTotal = eventsResult.state === "ready" ? eventsResult.total : 0;
@@ -318,8 +329,8 @@ export default async function PlacePage({ params }: PageProps) {
             { label: t("placex.statBusinesses"), value: businessTotal },
             { label: t("placex.statOffers"), value: offerTotal },
             { label: t("placex.statEvents"), value: eventTotal },
-            ...(insideCount > 0
-              ? [{ label: t("placex.statPlaces"), value: insideCount }]
+            ...(insidePlaceCount > 0
+              ? [{ label: t("placex.statPlaces"), value: insidePlaceCount }]
               : []),
           ]}
         />

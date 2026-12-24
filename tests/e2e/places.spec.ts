@@ -178,3 +178,28 @@ test("nearby places suggest towns and villages, never valleys or regions", async
   expect(text).not.toMatch(/Rhondda Fach|Rhondda Fawr/);
   expect(text).toMatch(/\d(\.\d)? mi/);
 });
+
+test("an area page does not offer its own towns as nearby places", async ({
+  page,
+}) => {
+  await page.goto("/places/rhondda-fawr");
+  const nearby = page.getByRole("region", { name: "Nearby places" });
+  await expect(nearby).toBeVisible();
+  await expect(nearby).not.toContainText(
+    /Treorchy|Tonypandy|Llwynypia|Penygraig|Porth/,
+  );
+
+  // "Places inside" counts towns and villages, as the directory does, not the
+  // valleys that group them.
+  await page.goto("/places");
+  const area = page.locator("details", {
+    has: page.getByRole("heading", { level: 2, name: "Rhondda Cynon Taf" }),
+  });
+  const listed = (await area.locator("summary").innerText()).match(
+    /(\d+) places/,
+  )![1];
+  await page.goto("/places/rhondda-cynon-taf");
+  await expect(
+    page.locator("dt", { hasText: "Places inside" }).locator("+ dd"),
+  ).toHaveText(listed!);
+});
