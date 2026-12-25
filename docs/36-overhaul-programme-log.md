@@ -770,7 +770,7 @@ The place-page mini-map (`docs/95-place-minimap.md`) is drawn on the same base m
 
 **Why now.** No map or geographic browse existed; the brief's "near you" journeys had only a place picker and radius filter. Bilingual work is in other open PRs (#367, #371) so this area deliberately avoids it beyond its own strings.
 
-## 2026-10-08 — Owner dashboard gap programme: deletion hardening and storage cleanup queue — IN REVIEW (issue #358)
+## 2026-10-08 — Owner dashboard gap programme: deletion hardening and storage cleanup queue — IN REVIEW (issue #358) — _corrected by Fleet Supervisor 2026-12-25: MERGED 2026-10-08 20:48 UTC (PR #366, squash 7bff546); evidence: PR #366 `merged_at` on GitHub. The status label above is stale; the entry is otherwise as written, including its note about the worker service, which this correction does not re-check._
 
 **Scope.** Fixes the defects `docs/38` recorded in owner-requested deletion: the seven-day warning counts only after a successful send (failures are retried and logged), deletion needs a delivered warning plus the full window and re-checks under a row lock (so a cancel during the run wins), the audit entry is written inside the deletion transaction, and the storage keys of every media and document row are queued in the same transaction so the cascade cannot orphan the files. A new `storage_cleanup` table (migration 0042, which also queues files from rows retired earlier) backs the delete, picture replace and remove, and menu-document replace and remove; a worker job drains it every ten minutes with retries. The deletion notice on the operations page now says uploaded files are removed and that owners are warned first.
 
