@@ -142,6 +142,7 @@ describeDatabase("public reference data lookups", () => {
       slug: "fixture-active-place",
       name: "Fixture active place",
       welshName: "Lle prawf",
+      coverageStatus: "pilot",
     });
     expect(places.some((entry) => entry.id === fixture.inactivePlaceId)).toBe(
       false,

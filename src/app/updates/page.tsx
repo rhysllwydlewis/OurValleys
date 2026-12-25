@@ -1,3 +1,4 @@
+import { PlaceOptions } from "@/components/place-options";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { BrowseHeader } from "@/components/browse/browse-header";
@@ -139,11 +140,7 @@ export default async function UpdatesFeedPage({
               defaultValue={selectedPlace ? filters.place : ""}
             >
               <option value="">{t("offers.allPlaces")}</option>
-              {places.map((option) => (
-                <option key={option.id} value={option.slug}>
-                  {option.name}
-                </option>
-              ))}
+              <PlaceOptions places={places} t={t} />
             </select>
           </div>
           <div className="field">

@@ -1,3 +1,4 @@
+import { PlaceOptions } from "@/components/place-options";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { SaveSearch } from "@/components/search/save-search";
@@ -370,11 +371,7 @@ export default async function EventsPage({
               defaultValue={selectedPlace ? place : ""}
             >
               <option value="">{t("events.allPlaces")}</option>
-              {places.map((option) => (
-                <option key={option.id} value={option.slug}>
-                  {option.name}
-                </option>
-              ))}
+              <PlaceOptions places={places} t={t} />
             </select>
           </div>
           <button className={`button primary ${styles.submit}`} type="submit">
@@ -395,11 +392,7 @@ export default async function EventsPage({
                   defaultValue={selectedNear ? near : ""}
                 >
                   <option value="">{t("eventsNear.anyDistance")}</option>
-                  {places.map((option) => (
-                    <option key={option.id} value={option.slug}>
-                      {option.name}
-                    </option>
-                  ))}
+                  <PlaceOptions places={places} t={t} />
                 </select>
               </div>
               <div className="field">
