@@ -1555,6 +1555,7 @@ export const en = {
   "place.notFoundTitle": "Place not found",
   "place.notFoundDescription": "The place you asked for is not available.",
   "place.metaTitle": "{name} local businesses",
+  "place.group.current": "Current coverage",
   "place.coverage.planned": "Planned coverage",
   "place.coverage.seeding": "Growing coverage",
   "place.coverage.pilot": "Pilot coverage",

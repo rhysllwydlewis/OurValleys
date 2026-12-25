@@ -1,3 +1,4 @@
+import { PlaceOptions } from "@/components/place-options";
 import { NearMeButton } from "./near-me-button";
 import type { PlaceCentroid } from "@/modules/businesses/near-me";
 import { SearchSuggestInput } from "@/components/search-suggest-input";
@@ -41,7 +42,7 @@ export function DirectorySearch({
   t: Translator;
   filters: DirectoryFilters;
   categories: Option[];
-  places: Option[];
+  places: Array<Option & { coverageStatus: string }>;
   /** Public place centres for the "Near me" button; empty hides it. */
   centroids?: PlaceCentroid[];
 }) {
@@ -95,11 +96,7 @@ export function DirectorySearch({
           <label htmlFor="business-place">{t("dir.placeLabel")}</label>
           <select id="business-place" name="place" defaultValue={selectedPlace}>
             <option value="">{t("hero.allAreas")}</option>
-            {places.map((option) => (
-              <option key={option.id} value={option.slug}>
-                {option.name}
-              </option>
-            ))}
+            <PlaceOptions places={places} t={t} />
           </select>
         </div>
         <button className={`button primary ${styles.submit}`} type="submit">
@@ -144,11 +141,7 @@ export function DirectorySearch({
                   defaultValue={selectedNear}
                 >
                   <option value="">{t("dir.anyDistance")}</option>
-                  {places.map((option) => (
-                    <option key={option.id} value={option.slug}>
-                      {option.name}
-                    </option>
-                  ))}
+                  <PlaceOptions places={places} t={t} />
                 </select>
               </div>
               <div className="field">

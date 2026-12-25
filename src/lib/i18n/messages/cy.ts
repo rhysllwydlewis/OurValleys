@@ -1588,6 +1588,7 @@ export const cy: Record<MessageKey, string> = {
   "place.notFoundTitle": "Heb ddod o hyd i’r lle",
   "place.notFoundDescription": "Nid yw’r lle y gofynnwyd amdano ar gael.",
   "place.metaTitle": "Busnesau lleol {name}",
+  "place.group.current": "Darpariaeth bresennol",
   "place.coverage.planned": "Darpariaeth arfaethedig",
   "place.coverage.seeding": "Darpariaeth sy’n tyfu",
   "place.coverage.pilot": "Darpariaeth beilot",

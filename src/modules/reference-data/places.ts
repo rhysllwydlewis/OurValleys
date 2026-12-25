@@ -24,6 +24,7 @@ export type ActivePlaceOption = {
   slug: string;
   name: string;
   welshName: string | null;
+  coverageStatus: string;
 };
 
 export type PlaceDetail = {
@@ -61,6 +62,7 @@ export async function listActivePlaces(): Promise<ActivePlaceOption[]> {
         slug: place.slug,
         name: place.canonicalName,
         welshName: place.welshName,
+        coverageStatus: place.coverageStatus,
       })
       .from(place)
       .where(eq(place.status, "active"))
