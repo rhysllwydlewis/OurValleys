@@ -244,10 +244,15 @@ export default async function AccountPage() {
             t("account.access.hintDemo")
           ) : (
             <>
-              {t("account.access.hint")}{" "}
-              <Link href={"/account/new-business" as Route}>
-                {t("account.access.createAnother")}
-              </Link>
+              {t("account.access.hint")}
+              {businesses.length > 0 ? (
+                <>
+                  {" "}
+                  <Link href={"/account/new-business" as Route}>
+                    {t("account.access.createAnother")}
+                  </Link>
+                </>
+              ) : null}
             </>
           )}
         </p>

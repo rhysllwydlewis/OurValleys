@@ -8,7 +8,7 @@ type PlaceChoice = {
 };
 
 /**
- * The `<option>`s of a public place filter. `listActivePlaces` puts the places
+ * The `<option>`s of a place filter or picker. `listActivePlaces` puts the places
  * we cover now ahead of the planned council areas, each run alphabetical, so
  * the two are labelled: without that the list reads as mis-sorted. A list that
  * is all one kind stays flat.
@@ -16,12 +16,15 @@ type PlaceChoice = {
 export function PlaceOptions({
   places,
   t,
+  valueKey = "slug",
 }: {
   places: ReadonlyArray<PlaceChoice>;
   t: Translator;
+  /** Filters put the slug in the URL; business forms store the id. */
+  valueKey?: "slug" | "id";
 }) {
   const option = (place: PlaceChoice) => (
-    <option key={place.id} value={place.slug}>
+    <option key={place.id} value={place[valueKey]}>
       {place.name}
     </option>
   );

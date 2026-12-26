@@ -443,7 +443,7 @@ export const en = {
   "account.access.hintDemo":
     "Public demo accounts are limited to their supplied access.",
   "account.access.hint":
-    "Server-verified membership, checked on every request.",
+    "Only people on a business team can open its dashboard.",
   "account.access.createAnother": "Create another business",
   "account.access.unavailableTitle":
     "Business access is temporarily unavailable.",

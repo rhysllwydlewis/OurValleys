@@ -84,7 +84,9 @@ export default async function NewBusinessPage() {
             }))}
             places={places.map((option) => ({
               id: option.id,
+              slug: option.slug,
               name: welshOrCanonical(option.name, option.welshName),
+              coverageStatus: option.coverageStatus,
             }))}
           />
         ) : (

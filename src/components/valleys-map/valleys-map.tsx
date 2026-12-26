@@ -1372,9 +1372,7 @@ export function ValleysMap({
         </div>
         <ul className={styles.legend} aria-label={t("map.legendLabel")}>
           <li>
-            <span className={styles.keyBusiness} aria-hidden="true">
-              3
-            </span>
+            <span className={styles.keyBusiness} aria-hidden="true" />
             {t("map.legendBusinesses")}
           </li>
           <li>

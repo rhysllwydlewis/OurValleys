@@ -8,6 +8,7 @@ import {
   findSimilarBusinessesAction,
 } from "@/app/account/new-business/actions";
 import { authoredTextLang } from "@/lib/i18n/business-copy";
+import { PlaceOptions } from "@/components/place-options";
 import { useLocale } from "@/lib/i18n/client";
 import type { MessageKey } from "@/lib/i18n/translate";
 import type { SimilarBusiness } from "@/modules/businesses/creation";
@@ -28,7 +29,12 @@ export type StartCategoryOption = {
   label: string;
 };
 
-export type StartPlaceOption = { id: string; name: string };
+export type StartPlaceOption = {
+  id: string;
+  slug: string;
+  name: string;
+  coverageStatus: string;
+};
 
 type StartBusinessFlowProps = {
   categories: StartCategoryOption[];
@@ -503,11 +509,7 @@ export function StartBusinessFlow({
               <option value="" disabled>
                 {t("newBusiness.form.placePlaceholder")}
               </option>
-              {places.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}
-                </option>
-              ))}
+              <PlaceOptions places={places} t={t} valueKey="id" />
             </select>
           </div>
         </fieldset>
