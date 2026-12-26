@@ -6,9 +6,9 @@ Written 18 November 2026. The wording is `src/lib/policy-documents.ts`, shown at
 
 ## 1. Where the wording came from
 
-The owner delegated drafting and approval and pointed at their other sites. The structure of the terms follows the Event Flow terms of use (`event-flow.co.uk/terms`, version 1.2, 3 September 2026; legal hub at `event-flow.co.uk/legal`), published by the same operator, "VEXI (sole trader trading as 'VEXI')". The accessibility, complaints and illegal-content routes follow the shape of that hub. Contact is the form on vexi.co.uk, as in the owner's own privacy policy there.
+The owner delegated drafting and approval and pointed at their other sites. The structure of the terms follows the Event-Flow.co.uk terms of use (`event-flow.co.uk/terms`, version 1.2, 3 September 2026; legal hub at `event-flow.co.uk/legal`), published by the same operator, "VEXI (sole trader trading as 'VEXI')". The accessibility, complaints and illegal-content routes follow the shape of that hub. Contact is the form on vexi.co.uk, as in the owner's own privacy policy there.
 
-Deliberately not carried over, because none of it exists on OurValleys: the marketplace and its returns and consumer-sales terms, supplier subscriptions and Stripe payments, the review policy, community discussions and profiles, the 18-plus-only age rule (OurValleys accounts start at 13, matching the privacy policy), and Event Flow's separate mailboxes (OurValleys has no mailbox of its own, so none is named).
+Deliberately not carried over, because none of it exists on OurValleys: the marketplace and its returns and consumer-sales terms, supplier subscriptions and Stripe payments, the review policy, community discussions and profiles, the 18-plus-only age rule (OurValleys accounts start at 13, matching the privacy policy), and Event-Flow.co.uk's separate mailboxes (OurValleys has no mailbox of its own, so none is named).
 
 ## 2. Evidence for each statement
 
@@ -28,7 +28,7 @@ Deliberately not carried over, because none of it exists on OurValleys: the mark
 | Accessibility: automated checks run on key pages with every change                                          | `@axe-core/playwright` in the browser specs (`tests/e2e`, for example `account-extra-sections.spec.ts`), run in CI                           |
 | Accessibility: reduced motion, display settings, keyboard map                                               | `prefers-reduced-motion` in the stylesheets; `src/app/display/`; `tests/e2e/valleys-map.spec.ts`                                             |
 | Accessibility: no independent audit yet                                                                     | true; none has been commissioned                                                                                                             |
-| England and Wales law; Consumer Rights Act 2015; liability not limited where the law forbids it             | the owner's Event Flow terms use the same; the cap applies to business use only, which keeps the consumer position clear                     |
+| England and Wales law; Consumer Rights Act 2015; liability not limited where the law forbids it             | the owner's Event-Flow.co.uk terms use the same; the cap applies to business use only, which keeps the consumer position clear               |
 
 ## 3. Commitments the wording makes (so the owner can keep them)
 
