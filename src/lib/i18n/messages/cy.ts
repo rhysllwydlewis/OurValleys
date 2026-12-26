@@ -453,7 +453,7 @@ export const cy: Record<MessageKey, string> = {
   "account.access.hintDemo":
     "Mae cyfrifon arddangos cyhoeddus wedi’u cyfyngu i’r mynediad a ddarparwyd.",
   "account.access.hint":
-    "Aelodaeth a wiriwyd gan y gweinydd, a gaiff ei gwirio ar bob cais.",
+    "Dim ond pobl sydd ar dîm busnes all agor ei ddangosfwrdd.",
   "account.access.createAnother": "Creu busnes arall",
   "account.access.unavailableTitle":
     "Nid yw mynediad at fusnesau ar gael dros dro.",

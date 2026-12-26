@@ -231,6 +231,11 @@
   line-height: 1.55;
 }
 
+/* Keeps a follow-on link or button clear of the sentence above it. */
+.stateCard p + p {
+  margin-top: 0.9rem;
+}
+
 .businessGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));

@@ -8,6 +8,7 @@ import {
   weekdayKeys,
   weekdayLabel,
 } from "@/lib/i18n/business-copy";
+import { PlaceOptions } from "@/components/place-options";
 import { useLocale } from "@/lib/i18n/client";
 import { LOCALE_DETAILS } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translate";
@@ -17,7 +18,12 @@ import {
   type SaveSectionResult,
 } from "./actions";
 
-type PlaceOption = { id: string; slug: string; name: string };
+type PlaceOption = {
+  id: string;
+  slug: string;
+  name: string;
+  coverageStatus: string;
+};
 
 type ProfileValues = {
   tradingName: string;
@@ -538,11 +544,7 @@ export function OnboardingForms({
               <option value="" disabled>
                 {t("dash.location.placePlaceholder")}
               </option>
-              {places.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}
-                </option>
-              ))}
+              <PlaceOptions places={places} t={t} valueKey="id" />
             </select>
             {issueFor(locationIssues, "placeId") ? (
               <p className="field-error" lang={englishLang}>

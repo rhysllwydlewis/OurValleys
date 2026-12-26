@@ -41,3 +41,14 @@ describe("PlaceOptions", () => {
     expect(render([])).toBe("");
   });
 });
+
+describe("PlaceOptions for business forms", () => {
+  it("can submit the place id instead of the slug", () => {
+    const chosen = { ...place("porth", "seeding"), id: "place-1" };
+    expect(
+      renderToStaticMarkup(
+        createElement(PlaceOptions, { places: [chosen], t, valueKey: "id" }),
+      ),
+    ).toBe('<option value="place-1">porth</option>');
+  });
+});
