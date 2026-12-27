@@ -1470,7 +1470,7 @@ export const en = {
   "category.countMany": "{count} businesses",
   "category.organic": "Organic results · no paid placement",
   "category.fictionalDemo": "Fictional demo",
-  "category.viewSite": "View generated website",
+  "category.viewSite": "View business website",
 
   "eventDetail.metaTitleNotFound": "Event not available",
   "eventDetail.metaDescriptionNotFound":
@@ -1579,7 +1579,7 @@ export const en = {
   "place.countMany": "{count} local businesses",
   "place.organic": "Organic results · no paid placement",
   "place.fictionalDemo": "Fictional demo",
-  "place.viewSite": "View generated website",
+  "place.viewSite": "View business website",
   "place.eventsEyebrow": "What is happening locally",
   "place.eventsTitle": "Upcoming events in {name}",
   "place.viewAllEvents": "View all events",

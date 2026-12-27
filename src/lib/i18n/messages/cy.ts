@@ -1501,7 +1501,7 @@ export const cy: Record<MessageKey, string> = {
   "category.countMany": "{count} busnes",
   "category.organic": "Canlyniadau organig · dim lleoliad taledig",
   "category.fictionalDemo": "Arddangosiad ffuglennol",
-  "category.viewSite": "Gweld y wefan a gynhyrchwyd",
+  "category.viewSite": "Gweld gwefan y busnes",
 
   "eventDetail.metaTitleNotFound": "Digwyddiad ddim ar gael",
   "eventDetail.metaDescriptionNotFound":
@@ -1612,7 +1612,7 @@ export const cy: Record<MessageKey, string> = {
   "place.countMany": "{count} busnes lleol",
   "place.organic": "Canlyniadau organig · dim lleoliad taledig",
   "place.fictionalDemo": "Arddangosiad ffuglennol",
-  "place.viewSite": "Gweld y wefan a gynhyrchwyd",
+  "place.viewSite": "Gweld gwefan y busnes",
   "place.eventsEyebrow": "Beth sy’n digwydd yn lleol",
   "place.eventsTitle": "Digwyddiadau i ddod yn {name}",
   "place.viewAllEvents": "Gweld pob digwyddiad",

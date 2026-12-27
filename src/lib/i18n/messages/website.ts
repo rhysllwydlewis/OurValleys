@@ -168,7 +168,7 @@ export const websiteEn = {
   "site.page.retry": "Retry",
   "site.page.loadingEyebrow": "Local business website",
   "site.page.loadingTitle": "Loading business information…",
-  "site.page.loadingHint": "Loading generated business website",
+  "site.page.loadingHint": "Loading business website",
   "site.page.notFoundEyebrow": "Business not found",
   "site.page.notFoundTitle": "This published business page does not exist.",
   "site.page.notFoundBody":

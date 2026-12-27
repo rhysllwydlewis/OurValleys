@@ -528,6 +528,12 @@ h3 {
     var(--surface);
 }
 
+/* Keep whatever follows the intro card off its edge. Zero specificity, so any
+   block that sets its own spacing still wins. */
+:where(.directory-intro) + :where(*) {
+  margin-top: 1.25rem;
+}
+
 .search-panel {
   display: grid;
   grid-template-columns:

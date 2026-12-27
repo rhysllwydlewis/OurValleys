@@ -97,3 +97,12 @@ test("the accessibility statement links to the display settings", async ({
   ).toBeVisible();
   await expect(page.locator('main a[href="/display"]')).toHaveCount(1);
 });
+
+test("the policy list does not sit against the introduction card", async ({
+  page,
+}) => {
+  await page.goto("/policies");
+  const intro = await page.locator("main .directory-intro").boundingBox();
+  const card = await page.locator("main article").first().boundingBox();
+  expect(card!.y - (intro!.y + intro!.height)).toBeGreaterThanOrEqual(16);
+});
