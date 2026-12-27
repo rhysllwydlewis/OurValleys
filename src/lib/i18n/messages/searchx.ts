@@ -102,7 +102,7 @@ export const searchxCy: Record<keyof typeof searchxEn, string> = {
   "searchx.bestOpenPlace": "Archwilio {name}",
   "searchx.bestOpenCategory": "Pori {name}",
   "searchx.businessCount": "{count} busnes wedi’u rhestru",
-  "searchx.businessCountOne": "1 busnes wedi’i rhestru",
+  "searchx.businessCountOne": "1 busnes wedi’i restru",
   "searchx.businessCountNone": "Dim busnesau wedi’u rhestru eto",
   "searchx.viaCategory":
     "Nid oes enw busnes yn cyfateb i “{query}”, ond mae’r rhain yn y categori {category}.",
