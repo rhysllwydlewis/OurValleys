@@ -102,7 +102,11 @@ export function BusinessMenu({
   const Heading = variant === "page" ? "h2" : "h3";
   const shapes = groups.filter((group) => group.items.length > 0);
   if (shapes.length === 0) return null;
-  const favourites = featuredMenuItems(shapes);
+  // The favourites strip picks dishes out of the menu. When it would hold every
+  // dish it only repeats the list underneath, so leave it out.
+  const featured = featuredMenuItems(shapes);
+  const itemCount = shapes.reduce((sum, group) => sum + group.items.length, 0);
+  const favourites = featured.length < itemCount ? featured : [];
   const keysInUse: DietaryLabelKey[] = dietaryKeysInUse(shapes);
   const hasUnavailable = shapes.some((group) =>
     group.items.some((item) => !item.available),

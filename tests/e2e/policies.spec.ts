@@ -106,3 +106,14 @@ test("the policy list does not sit against the introduction card", async ({
   const card = await page.locator("main article").first().boundingBox();
   expect(card!.y - (intro!.y + intro!.height)).toBeGreaterThanOrEqual(16);
 });
+
+test("a policy's introduction lines up with its sections on a wide screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/policies/advertising");
+  const intro = await page.locator("main .directory-intro").boundingBox();
+  const section = await page.locator("main .state-panel").first().boundingBox();
+  expect(Math.abs(intro!.x - section!.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(intro!.width - section!.width)).toBeLessThanOrEqual(1);
+});
