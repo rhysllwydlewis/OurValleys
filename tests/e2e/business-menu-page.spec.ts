@@ -10,6 +10,13 @@ test("the full menu page shows the menu, a way back and the allergen notice", as
   await expect(
     page.getByText("Demonstration boiler-care visit").first(),
   ).toBeVisible();
+  // The only dish is a favourite, so it is not repeated in a favourites strip.
+  await expect(page.getByText("Demonstration boiler-care visit")).toHaveCount(
+    1,
+  );
+  await expect(
+    page.getByRole("heading", { name: "House favourites" }),
+  ).toHaveCount(0);
   await expect(
     page.getByText("Dietary labels are supplied by the business"),
   ).toBeVisible();

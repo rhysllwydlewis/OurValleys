@@ -81,7 +81,10 @@ export default async function PolicyPage({
     <>
       <SiteHeader />
       <main className="directory-shell" lang={lang}>
-        <section className="directory-intro" aria-labelledby="policy-title">
+        <section
+          className="directory-intro state-panel-column"
+          aria-labelledby="policy-title"
+        >
           <p className="eyebrow">{t("policies.detailEyebrow")}</p>
           <h1 id="policy-title">{t(policyTitleKeys[key])}</h1>
           <p className="lead">{t(policySummaryKeys[key])}</p>
@@ -112,7 +115,7 @@ export default async function PolicyPage({
             </p>
           </section>
         ) : null}
-        <p>
+        <p className="state-panel-column">
           <Link className="text-link" href="/policies">
             {t("policies.viewAll")} →
           </Link>
