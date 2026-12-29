@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { useT } from "@/lib/i18n/client";
 import { submitEventReportAction } from "./actions";
 
@@ -40,6 +41,8 @@ export function ReportForm({ eventId }: { eventId: string }) {
             ? "rate_limited"
             : "error",
       );
+    } catch {
+      setOutcome("error");
     } finally {
       setIsSubmitting(false);
     }
@@ -86,10 +89,15 @@ export function ReportForm({ eventId }: { eventId: string }) {
         <input
           id="event-report-email"
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder={t("report.emailPlaceholder")}
         />
+        <p className="field-help">
+          {t("report.emailPrivacyBefore")}{" "}
+          <Link href="/policies/privacy">{t("report.emailPrivacyLink")}</Link>
+        </p>
       </div>
       {outcome === "error" || outcome === "rate_limited" ? (
         <p className="field-error" role="alert">

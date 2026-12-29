@@ -48,3 +48,22 @@ test("a business that is not published has no report page", async ({
     await sql.end();
   }
 });
+
+test("the event report says how the optional reply email is used", async ({
+  page,
+}) => {
+  await page.goto("/report/event/00000000-0000-4000-8000-000000001201");
+  await expect(
+    page.getByRole("link", { name: "Read the privacy notice" }),
+  ).toHaveAttribute("href", "/policies/privacy");
+});
+
+test("an event report that cannot be sent says so", async ({ page }) => {
+  await page.goto("/report/event/00000000-0000-4000-8000-000000001201");
+  await page.waitForLoadState("networkidle");
+  await page.route("**/report/event/**", (route) =>
+    route.request().method() === "POST" ? route.abort() : route.continue(),
+  );
+  await page.getByRole("button", { name: "Send report" }).click();
+  await expect(page.locator("form .field-error")).toBeVisible();
+});

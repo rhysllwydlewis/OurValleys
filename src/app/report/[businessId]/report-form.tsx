@@ -87,6 +87,8 @@ export function ReportForm({ businessId }: { businessId: string }) {
             ? "rate_limited"
             : "error",
       );
+    } catch {
+      setOutcome("error");
     } finally {
       setIsSubmitting(false);
     }
