@@ -13,6 +13,15 @@ test("homepage presents one connected local discovery story", async ({
       name: /Home & trades Local help for jobs at home/,
     }),
   ).toHaveAttribute("href", "/businesses?q=plumbing");
+  // Events and walks are not businesses, so these tiles skip the directory.
+  const needs = page.getByRole("group", { name: "Popular categories" });
+  await expect(needs.getByRole("link", { name: /^Events/ })).toHaveAttribute(
+    "href",
+    "/events",
+  );
+  await expect(
+    needs.getByRole("link", { name: /^Things to do/ }),
+  ).toHaveAttribute("href", "/guides");
   await expect(
     page.getByRole("heading", { name: "Ideas for the days ahead" }),
   ).toBeVisible();

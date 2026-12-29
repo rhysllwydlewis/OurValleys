@@ -25,14 +25,17 @@ import { shouldExposePrivilegedPublicDemos } from "@/lib/release-stage";
 
 export const dynamic = "force-dynamic";
 
-/** `query` is the English search term the directory understands. */
+/**
+ * `query` is the English search term the directory understands. Tiles that are
+ * not about businesses carry an `href` to the section that holds them instead.
+ */
 const categories = [
   { key: "food", query: "coffee", icon: "cup" },
   { key: "home", query: "plumbing", icon: "home" },
   { key: "shops", query: "shop", icon: "bag" },
   { key: "health", query: "fitness", icon: "heart" },
-  { key: "events", query: "events", icon: "calendar" },
-  { key: "things", query: "things to do", icon: "trail" },
+  { key: "events", href: "/events", icon: "calendar" },
+  { key: "things", href: "/guides", icon: "trail" },
 ] as const;
 
 type CategoryIconName = (typeof categories)[number]["icon"];
@@ -365,7 +368,11 @@ export default async function HomePage() {
               {categories.map((category) => (
                 <Link
                   className={styles.categoryLink}
-                  href={`/businesses?q=${encodeURIComponent(category.query)}`}
+                  href={
+                    "href" in category
+                      ? category.href
+                      : `/businesses?q=${encodeURIComponent(category.query)}`
+                  }
                   key={category.key}
                 >
                   <span className={styles.categoryIcon}>
