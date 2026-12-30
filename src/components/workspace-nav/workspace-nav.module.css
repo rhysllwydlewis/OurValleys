@@ -14,7 +14,9 @@
   margin-bottom: var(--ov-space-6);
   border: 1px solid var(--ov-glass-border);
   border-radius: var(--ov-radius-pill);
-  background: var(--ov-glass-strong);
+  /* Dark buttons scroll under this strip: stay opaque enough for its muted
+     labels to keep their contrast. */
+  background: color-mix(in srgb, var(--ov-surface) 90%, transparent);
   box-shadow: var(--ov-shadow-sm), var(--ov-glass-highlight);
   backdrop-filter: blur(var(--ov-glass-blur)) saturate(var(--ov-glass-saturate));
   -webkit-backdrop-filter: blur(var(--ov-glass-blur))
