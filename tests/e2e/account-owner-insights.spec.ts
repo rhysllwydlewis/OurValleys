@@ -158,7 +158,7 @@ test("an owner reads where visitors came from and downloads the figures", async 
   const sources = page.getByRole("region", {
     name: "Where visitors came from",
   });
-  await expect(sources.getByText("The Our Valleys directory")).toBeVisible();
+  await expect(sources.getByText("The OurValleys directory")).toBeVisible();
   await expect(sources.getByText("Your QR code")).toBeVisible();
   await expect(sources.getByText("A search engine")).toBeVisible();
   await expect(sources.getByText("Social media or messaging")).toBeVisible();

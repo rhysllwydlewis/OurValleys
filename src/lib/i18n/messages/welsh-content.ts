@@ -10,7 +10,7 @@ export const welshContentEn = {
   "welsh.eyebrow": "Welsh version",
   "welsh.title": "Your website in Welsh",
   "welsh.lead":
-    "Visitors reading Our Valleys in Welsh see the words you write here instead of the English. Anything you leave blank stays in English, so you can translate a little at a time.",
+    "Visitors reading OurValleys in Welsh see the words you write here instead of the English. Anything you leave blank stays in English, so you can translate a little at a time.",
   "welsh.coverage.title": "Welsh progress",
   "welsh.coverage.none": "Nothing translated yet",
   "welsh.coverage.partial": "{done} of {total} parts in Welsh",
@@ -106,7 +106,7 @@ export const welshContentCy = {
   "welsh.eyebrow": "Fersiwn Cymraeg",
   "welsh.title": "Eich gwefan yn Gymraeg",
   "welsh.lead":
-    "Mae ymwelwyr sy’n darllen Our Valleys yn Gymraeg yn gweld y geiriau a ysgrifennwch yma yn lle’r Saesneg. Mae unrhyw beth a adewch yn wag yn aros yn Saesneg, felly gallwch gyfieithu ychydig ar y tro.",
+    "Mae ymwelwyr sy’n darllen OurValleys yn Gymraeg yn gweld y geiriau a ysgrifennwch yma yn lle’r Saesneg. Mae unrhyw beth a adewch yn wag yn aros yn Saesneg, felly gallwch gyfieithu ychydig ar y tro.",
   "welsh.coverage.title": "Cynnydd y Gymraeg",
   "welsh.coverage.none": "Dim wedi’i gyfieithu eto",
   "welsh.coverage.partial": "{done} o {total} rhan yn Gymraeg",

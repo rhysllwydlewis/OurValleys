@@ -332,7 +332,9 @@ export default async function BusinessSharePage({
           <h2 id="share-results-title">{t("share.results.title")}</h2>
           <p className={styles.hint}>{t("share.results.lead")}</p>
           {!allowedResults ? (
-            <p role="status">{t("share.results.denied")}</p>
+            <p role="status">
+              {t(isDemo ? "share.results.demo" : "share.results.denied")}
+            </p>
           ) : results === null ? (
             <p className={styles.notice} data-tone="bad" role="alert">
               {t("share.results.unavailable")}

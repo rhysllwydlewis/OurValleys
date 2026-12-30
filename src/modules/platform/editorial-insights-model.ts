@@ -145,7 +145,7 @@ export const editorialSourceLabels: Record<string, string> = {
   instagram: "Instagram",
   email: "Email",
   directory: "The business directory",
-  search: "Our Valleys search",
+  search: "OurValleys search",
   map: "The valleys map",
   whats_on: "What's on and offers",
   news_guides: "News and guides",

@@ -237,7 +237,7 @@ export const extraEn = {
   "extra.catalogue.seeAll": "Browse the whole catalogue",
   "extra.catalogue.back": "Back to {business}",
   "extra.page.noteOrdering":
-    "Our Valleys does not take payments. Ordering and booking happen on the business’s own page.",
+    "OurValleys does not take payments. Ordering and booking happen on the business’s own page.",
 } as const;
 
 export const extraCy: Record<keyof typeof extraEn, string> = {

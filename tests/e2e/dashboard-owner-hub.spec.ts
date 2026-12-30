@@ -150,6 +150,16 @@ test.describe("owner", () => {
     await expect(page).toHaveURL(new RegExp(`${hub}$`));
   });
 
+  test("the demo owner is not told to ask the owner for results", async ({
+    page,
+  }) => {
+    await page.goto(`${hub}/share`);
+    await expect(
+      page.getByText("Results are switched off for the public demo accounts."),
+    ).toBeVisible();
+    await expect(page.getByText("Ask the owner")).toHaveCount(0);
+  });
+
   test("the Preview tab is part of the same tab bar", async ({ page }) => {
     await page.goto(`${hub}/preview`);
     await expect(
