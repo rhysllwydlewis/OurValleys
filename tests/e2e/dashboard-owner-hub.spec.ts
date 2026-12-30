@@ -150,6 +150,36 @@ test.describe("owner", () => {
     await expect(page).toHaveURL(new RegExp(`${hub}$`));
   });
 
+  test("the demo owner is not told to ask the owner for results", async ({
+    page,
+  }) => {
+    await page.goto(`${hub}/share`);
+    await expect(
+      page.getByText("Results are switched off for the public demo accounts."),
+    ).toBeVisible();
+    await expect(page.getByText("Ask the owner")).toHaveCount(0);
+  });
+
+  test("tab labels stay readable over dark content on a phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${hub}/listing`);
+    // The sticky strip is translucent: put the darkest possible content
+    // behind it, below its own layer.
+    await page.evaluate(() => {
+      const backdrop = document.createElement("div");
+      backdrop.style.cssText =
+        "position:fixed;inset:0;z-index:39;background:#000";
+      document.body.append(backdrop);
+    });
+    const results = await new AxeBuilder({ page })
+      .include("[data-workspace-nav]")
+      .withRules(["color-contrast"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+
   test("the Preview tab is part of the same tab bar", async ({ page }) => {
     await page.goto(`${hub}/preview`);
     await expect(
