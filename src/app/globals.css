@@ -377,6 +377,14 @@ h3 {
   line-height: 1.05;
 }
 
+/* A section label that is also a heading keeps the eyebrow's look, not the
+   display heading's serif face and narrow measure. */
+h2.eyebrow {
+  max-width: none;
+  font-family: inherit;
+  line-height: inherit;
+}
+
 .lead {
   max-width: 43rem;
   margin: 1.5rem 0 0;

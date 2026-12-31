@@ -33,8 +33,9 @@ overrides:
   # (fixed in 5.0.11).
   brace-expansion: "5.0.11"
   # ESLint's transitive dependency tree pulls js-yaml 4.3.0, affected by
-  # GHSA-5p4m-2wfm-xmqj (quadratic CPU consumption in !!omap resolution).
-  js-yaml: "4.3.2"
+  # GHSA-5p4m-2wfm-xmqj (quadratic CPU consumption in !!omap resolution), and
+  # <4.3.3 is affected by GHSA-2xrw-5p2q-h55j (uncontrolled resource use).
+  js-yaml: "4.3.3"
   # PostCSS's transitive dependency tree pulls nanoid 3.3.16, affected by
   # GHSA-2v37-7h3g-55p8 (custom generators can loop indefinitely when size is zero).
   nanoid: "3.3.18"

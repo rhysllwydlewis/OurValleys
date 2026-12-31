@@ -23,6 +23,7 @@ import {
   listPublicOffers,
 } from "@/modules/businesses/public-offers";
 import { listActiveCategories } from "@/modules/reference-data/categories";
+import { categoryDisplayName } from "@/modules/reference-data/category-name";
 import { listActivePlaces } from "@/modules/reference-data/places";
 import { pageUrlMetadata } from "@/lib/site";
 
@@ -62,7 +63,7 @@ export default async function OffersPage({
     endingWithinDays: filters.when === "week" ? OFFER_WEEK_DAYS : undefined,
     locale,
   };
-  const [result, counts, places, categories] = await Promise.all([
+  const [result, counts, rawPlaces, rawCategories] = await Promise.all([
     listPublicOffers(listFilters),
     listOfferCategoryCounts(listFilters),
     listActivePlaces(),
@@ -70,7 +71,15 @@ export default async function OffersPage({
   ]);
   const now = new Date();
 
+  const places = rawPlaces.map((option) => ({
+    ...option,
+    name: (locale === "cy" && option.welshName) || option.name,
+  }));
   const selectedPlace = places.find((option) => option.slug === filters.place);
+  const categories = rawCategories.map((option) => ({
+    ...option,
+    name: categoryDisplayName(option, locale),
+  }));
   const selectedCategory = categories.find(
     (option) => option.slug === filters.category,
   );

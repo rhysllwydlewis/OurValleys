@@ -10,6 +10,7 @@ import { businessCardArtStyle } from "@/lib/business-card-art";
 import { getInitials } from "@/lib/initials";
 import { listPublishedBusinesses } from "@/modules/businesses/public";
 import { listActiveCategories } from "@/modules/reference-data/categories";
+import { categoryDisplayName } from "@/modules/reference-data/category-name";
 import { pageUrlMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -25,11 +26,14 @@ export async function generateMetadata({
   const selectedCategory = categories.find(
     (category) => category.slug === slug,
   );
+  const name = selectedCategory
+    ? categoryDisplayName(selectedCategory, locale)
+    : "";
   const title = selectedCategory
-    ? t("category.metaTitle", { name: selectedCategory.name })
+    ? t("category.metaTitle", { name })
     : t("category.notFoundTitle");
   const description = selectedCategory
-    ? t("category.metaDescription", { name: selectedCategory.name })
+    ? t("category.metaDescription", { name })
     : t("category.notFoundDescription");
 
   return {
@@ -56,6 +60,10 @@ export default async function CategoryPage({ params }: PageProps) {
   );
   if (!selectedCategory) notFound();
 
+  const name = categoryDisplayName(selectedCategory, locale);
+  const otherName =
+    locale === "cy" ? selectedCategory.name : selectedCategory.welshLabel;
+
   const result = await listPublishedBusinesses({
     category: selectedCategory.slug,
   });
@@ -70,11 +78,10 @@ export default async function CategoryPage({ params }: PageProps) {
           lang={lang}
         >
           <p className="eyebrow">{t("category.eyebrow")}</p>
-          <h1 id="category-title">{selectedCategory.name}</h1>
-          {selectedCategory.welshLabel &&
-          selectedCategory.welshLabel !== selectedCategory.name ? (
-            <p className="body-copy" lang="cy">
-              {selectedCategory.welshLabel}
+          <h1 id="category-title">{name}</h1>
+          {otherName && otherName !== name ? (
+            <p className="body-copy" lang={locale === "cy" ? "en-GB" : "cy"}>
+              {otherName}
             </p>
           ) : null}
           <p className="lead">{t("category.lead")}</p>
@@ -83,7 +90,7 @@ export default async function CategoryPage({ params }: PageProps) {
               className="button primary"
               href={`/businesses?category=${selectedCategory.slug}` as Route}
             >
-              {t("category.search", { name: selectedCategory.name })}
+              {t("category.search", { name })}
             </Link>
             <Link className="button" href="/categories">
               {t("category.browseAll")}

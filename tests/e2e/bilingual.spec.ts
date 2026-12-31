@@ -289,8 +289,14 @@ test("the Welsh public discovery pages are translated and keep English data Engl
       name: "Dewch o hyd i’r math o help sydd ei angen arnoch.",
     }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 3, name: /^Plymio a gwresogi/ }),
+  ).toBeVisible();
   await page.goto("/categories/plumbing-heating");
   await expect(page.getByText("Archwilio categori lleol")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Plymio a gwresogi" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Pori pob categori" }),
   ).toBeVisible();

@@ -1,4 +1,5 @@
 import { foldText } from "@/modules/search/match";
+import { categoryDisplayName } from "./category-name";
 
 /**
  * The categories page's state and ordering, kept free of the database so it can
@@ -57,10 +58,20 @@ export function hasCategoryFilters(filters: CategoryFilters): boolean {
   return Boolean(filters.q || filters.listed);
 }
 
+/** Alphabetical by the name the visitor is shown, not always the English one. */
+function byShownName(locale: string) {
+  return (a: CategoryEntry, b: CategoryEntry) =>
+    categoryDisplayName(a, locale).localeCompare(
+      categoryDisplayName(b, locale),
+      locale === "cy" ? "cy" : "en-GB",
+    );
+}
+
 /** Categories that match the search and the "listed only" switch, in the chosen order. */
 export function selectCategories(
   entries: readonly CategoryEntry[],
   filters: CategoryFilters,
+  locale = "en",
 ): CategoryEntry[] {
   const needle = foldText(filters.q);
   const matching = entries.filter((entry) => {
@@ -70,10 +81,11 @@ export function selectCategories(
       (text) => text && foldText(text).includes(needle),
     );
   });
+  const alphabetical = byShownName(locale);
   return [...matching].sort((a, b) =>
     filters.sort === "az"
-      ? a.name.localeCompare(b.name, "en-GB")
-      : b.businesses - a.businesses || a.name.localeCompare(b.name, "en-GB"),
+      ? alphabetical(a, b)
+      : b.businesses - a.businesses || alphabetical(a, b),
   );
 }
 
@@ -97,12 +109,11 @@ export function categoryStats(
 export function popularCategories(
   entries: readonly CategoryEntry[],
   limit = 6,
+  locale = "en",
 ): CategoryEntry[] {
+  const alphabetical = byShownName(locale);
   return entries
     .filter((entry) => entry.businesses > 0)
-    .sort(
-      (a, b) =>
-        b.businesses - a.businesses || a.name.localeCompare(b.name, "en-GB"),
-    )
+    .sort((a, b) => b.businesses - a.businesses || alphabetical(a, b))
     .slice(0, limit);
 }

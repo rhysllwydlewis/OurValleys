@@ -19,6 +19,7 @@ import {
   selectCategories,
   type RawCategoryParams,
 } from "@/modules/reference-data/category-directory-model";
+import { categoryDisplayName } from "@/modules/reference-data/category-name";
 
 export const dynamic = "force-dynamic";
 
@@ -47,9 +48,11 @@ export default async function CategoriesPage({
   const filters = parseCategoryFilters(await searchParams);
   const directory = await loadCategoryDirectory();
   const all = directory.categories;
-  const shown = selectCategories(all, filters);
+  const shown = selectCategories(all, filters, locale);
   const stats = categoryStats(all);
-  const popular = hasCategoryFilters(filters) ? [] : popularCategories(all);
+  const popular = hasCategoryFilters(filters)
+    ? []
+    : popularCategories(all, 6, locale);
 
   return (
     <>
@@ -134,7 +137,10 @@ export default async function CategoriesPage({
                     value: stats.withBusinesses,
                   },
                   {
-                    label: t("categoriesx.statBusinesses"),
+                    label:
+                      stats.businesses === 1
+                        ? t("categoriesx.statBusinessesOne")
+                        : t("categoriesx.statBusinesses"),
                     value: stats.businesses,
                   },
                 ]}
@@ -153,11 +159,11 @@ export default async function CategoriesPage({
                         className={styles.pill}
                         href={`/categories/${entry.slug}` as Route}
                         aria-label={t("categoriesx.tileAria", {
-                          name: entry.name,
+                          name: categoryDisplayName(entry, locale),
                           count: countLabel(entry.businesses, t),
                         })}
                       >
-                        {entry.name}
+                        {categoryDisplayName(entry, locale)}
                         <span className={styles.pillCount} aria-hidden="true">
                           {entry.businesses}
                         </span>
@@ -251,38 +257,47 @@ export default async function CategoriesPage({
                 </div>
               ) : (
                 <ul className={styles.grid}>
-                  {shown.map((entry) => (
-                    <li key={entry.slug}>
-                      <article
-                        className={`${styles.tile} ${
-                          entry.businesses === 0 ? styles.tileEmpty : ""
-                        }`}
-                      >
-                        <h3 className={styles.tileTitle}>
-                          <Link
-                            href={`/categories/${entry.slug}` as Route}
-                            aria-label={t("categoriesx.tileAria", {
-                              name: entry.name,
-                              count: countLabel(entry.businesses, t),
-                            })}
-                          >
-                            {entry.name}
-                          </Link>
-                        </h3>
-                        {entry.welshLabel && entry.welshLabel !== entry.name ? (
-                          <p className={styles.meta} lang="cy">
-                            {entry.welshLabel}
+                  {shown.map((entry) => {
+                    const name = categoryDisplayName(entry, locale);
+                    // The other language's name sits underneath.
+                    const otherName =
+                      locale === "cy" ? entry.name : entry.welshLabel;
+                    return (
+                      <li key={entry.slug}>
+                        <article
+                          className={`${styles.tile} ${
+                            entry.businesses === 0 ? styles.tileEmpty : ""
+                          }`}
+                        >
+                          <h3 className={styles.tileTitle}>
+                            <Link
+                              href={`/categories/${entry.slug}` as Route}
+                              aria-label={t("categoriesx.tileAria", {
+                                name,
+                                count: countLabel(entry.businesses, t),
+                              })}
+                            >
+                              {name}
+                            </Link>
+                          </h3>
+                          {otherName && otherName !== name ? (
+                            <p
+                              className={styles.meta}
+                              lang={locale === "cy" ? "en-GB" : "cy"}
+                            >
+                              {otherName}
+                            </p>
+                          ) : null}
+                          <p className={styles.copy} lang="en-GB">
+                            {entry.description}
                           </p>
-                        ) : null}
-                        <p className={styles.copy} lang="en-GB">
-                          {entry.description}
-                        </p>
-                        <span className={styles.tileCount} lang={lang}>
-                          {countLabel(entry.businesses, t)}
-                        </span>
-                      </article>
-                    </li>
-                  ))}
+                          <span className={styles.tileCount} lang={lang}>
+                            {countLabel(entry.businesses, t)}
+                          </span>
+                        </article>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </section>
