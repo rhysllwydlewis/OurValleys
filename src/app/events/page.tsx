@@ -47,6 +47,7 @@ import {
   listPublicEventsForWeek,
 } from "@/modules/events/public";
 import { listActiveCategories } from "@/modules/reference-data/categories";
+import { categoryDisplayName } from "@/modules/reference-data/category-name";
 import { listActivePlaces } from "@/modules/reference-data/places";
 import { listPlaceCentroids } from "@/modules/reference-data/place-centroids";
 import {
@@ -124,8 +125,8 @@ export default async function EventsPage({
     dayCounts,
     monthResult,
     weekResult,
-    places,
-    categories,
+    rawPlaces,
+    rawCategories,
     centroids,
   ] = await Promise.all([
     calendarView
@@ -216,8 +217,16 @@ export default async function EventsPage({
     result ? (result.state === "ready" ? result.total : 0) : 1,
   );
 
+  const places = rawPlaces.map((option) => ({
+    ...option,
+    name: (locale === "cy" && option.welshName) || option.name,
+  }));
   const selectedPlace = places.find((option) => option.slug === place);
   const selectedNear = places.find((option) => option.slug === near);
+  const categories = rawCategories.map((option) => ({
+    ...option,
+    name: categoryDisplayName(option, locale),
+  }));
   const selectedCategory = categories.find(
     (option) => option.slug === category,
   );

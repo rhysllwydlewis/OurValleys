@@ -17,6 +17,7 @@ import {
   type RawUpdateParams,
 } from "@/modules/businesses/update-filters";
 import { listActiveCategories } from "@/modules/reference-data/categories";
+import { categoryDisplayName } from "@/modules/reference-data/category-name";
 import { listActivePlaces } from "@/modules/reference-data/places";
 import { pageUrlMetadata } from "@/lib/site";
 
@@ -47,7 +48,7 @@ export default async function UpdatesFeedPage({
   const { t, locale } = await getTranslator();
   const lang = LOCALE_DETAILS[locale].htmlLang;
   const filters = parseUpdateFilters(await searchParams);
-  const [result, places, categories] = await Promise.all([
+  const [result, rawPlaces, rawCategories] = await Promise.all([
     listPublicUpdateFeed({
       query: filters.q,
       category: filters.category,
@@ -58,7 +59,15 @@ export default async function UpdatesFeedPage({
     listActivePlaces(),
     listActiveCategories(),
   ]);
+  const places = rawPlaces.map((option) => ({
+    ...option,
+    name: (locale === "cy" && option.welshName) || option.name,
+  }));
   const selectedPlace = places.find((option) => option.slug === filters.place);
+  const categories = rawCategories.map((option) => ({
+    ...option,
+    name: categoryDisplayName(option, locale),
+  }));
   const selectedCategory = categories.find(
     (option) => option.slug === filters.category,
   );
