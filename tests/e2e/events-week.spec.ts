@@ -154,3 +154,47 @@ test("an empty picked day in a busy month does not claim nothing is later", asyn
     0,
   );
 });
+
+test("the Welsh week view puts the day before the month and counts one event in the singular", async ({
+  context,
+  page,
+  baseURL,
+}) => {
+  await context.addCookies([
+    { name: "ov-locale", value: "cy", url: baseURL as string },
+  ]);
+  await page.goto(week);
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: /9 Chwefror i 15 Chwefror/,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("1 wedi’i restru", { exact: true }),
+  ).toBeVisible();
+});
+
+test("the event page header shares the column of the panels below it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/events/00000000-0000-4000-8000-000000001201");
+  const header = await page.locator("main .directory-intro").boundingBox();
+  const panel = await page.locator("main .state-panel").first().boundingBox();
+  expect(header?.x).toBeCloseTo(panel?.x ?? 0, 0);
+  expect(header?.width).toBeCloseTo(panel?.width ?? 0, 0);
+});
+
+test("the offer page report links name different things", async ({ page }) => {
+  await page.goto("/offers/00000000-0000-4000-8000-000000001101");
+  await expect(
+    page.getByRole("link", { name: "Report this offer", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Report a problem with this business",
+      exact: true,
+    }),
+  ).toBeVisible();
+});

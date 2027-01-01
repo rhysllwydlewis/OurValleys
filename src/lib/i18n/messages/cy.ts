@@ -386,7 +386,7 @@ export const cy: Record<MessageKey, string> = {
   "events.categoryLabel": "Categori",
   "events.allCategories": "Pob categori",
   "events.placeLabel": "Lle",
-  "events.allPlaces": "Pob ardal a gwmpesir",
+  "events.allPlaces": "Pob ardal dan sylw",
   "events.filterSubmit": "Hidlo digwyddiadau",
   "events.subscribeLink": "Tanysgrifiwch yn eich ap calendr",
   "events.subscribeNote":

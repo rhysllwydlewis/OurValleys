@@ -20,12 +20,19 @@ import { EventRow } from "./event-row";
 import { NextEventsLink } from "./next-events-link";
 import styles from "./events.module.css";
 
+/**
+ * "9 February" / "9 Chwefror". Built from parts because the locale data puts
+ * the month first for a Welsh day and month without a weekday.
+ */
 function shortDay(dayKey: string, lang: string): string {
-  return new Intl.DateTimeFormat(lang, {
+  const parts = new Intl.DateTimeFormat(lang, {
     day: "numeric",
     month: "long",
     timeZone: "UTC",
-  }).format(new Date(`${dayKey}T12:00:00Z`));
+  }).formatToParts(new Date(`${dayKey}T12:00:00Z`));
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? "";
+  return `${part("day")} ${part("month")}`;
 }
 
 /**
@@ -183,7 +190,11 @@ export function WeekSection({
                           ? finished
                             ? t("eventsWeek.dayFinished")
                             : t("eventsWeek.dayNothing")
-                          : t("eventsWeek.dayCount", { count: list.length })}
+                          : list.length === 1
+                            ? t("eventsWeek.dayCountOne")
+                            : t("eventsWeek.dayCount", {
+                                count: list.length,
+                              })}
                       </span>
                     </h3>
                     {list.length > 0 ? (
