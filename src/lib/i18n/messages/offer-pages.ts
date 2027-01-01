@@ -57,7 +57,7 @@ export const offerPagesEn = {
     "Offers are set by the business, not by OurValleys. Check the details with them before you go.",
   "offerPage.related": "More offers in {place}",
   "offerPage.reportOffer": "Report this offer",
-  "offerPage.report": "Report a problem with this business or offer",
+  "offerPage.report": "Report a problem with this business",
 
   "resident.saved.tab.offers": "Offers",
   "saved.offers.title": "Saved offers",
@@ -129,7 +129,7 @@ export const offerPagesCy: Record<keyof typeof offerPagesEn, string> = {
     "Y busnes sy’n gosod y cynigion, nid OurValleys. Gwiriwch y manylion gyda nhw cyn mynd.",
   "offerPage.related": "Mwy o gynigion yn {place}",
   "offerPage.reportOffer": "Rhoi gwybod am y cynnig hwn",
-  "offerPage.report": "Adrodd am broblem gyda’r busnes neu’r cynnig hwn",
+  "offerPage.report": "Adrodd am broblem gyda’r busnes hwn",
 
   "resident.saved.tab.offers": "Cynigion",
   "saved.offers.title": "Cynigion a gadwyd",

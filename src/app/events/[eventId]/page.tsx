@@ -127,7 +127,7 @@ export default async function EventDetailPage({ params }: PageProps) {
               )}
             />
             <section
-              className="directory-intro"
+              className="directory-intro state-panel-column"
               aria-labelledby="event-detail-title"
             >
               <div className="tag-row">

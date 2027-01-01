@@ -68,6 +68,7 @@ export const eventsEn = {
   "eventsWeek.count": "{count} events in this week",
   "eventsWeek.dayNothing": "Nothing listed",
   "eventsWeek.dayFinished": "Finished",
+  "eventsWeek.dayCountOne": "1 listed",
   "eventsWeek.dayCount": "{count} listed",
   "eventsWeek.pastWeek":
     "This week has finished. Events that are over are not listed.",
@@ -162,6 +163,7 @@ export const eventsCy: Record<keyof typeof eventsEn, string> = {
   "eventsWeek.count": "{count} digwyddiad yr wythnos hon",
   "eventsWeek.dayNothing": "Dim wedi’i restru",
   "eventsWeek.dayFinished": "Wedi gorffen",
+  "eventsWeek.dayCountOne": "1 wedi’i restru",
   "eventsWeek.dayCount": "{count} wedi’u rhestru",
   "eventsWeek.pastWeek":
     "Mae’r wythnos hon wedi dod i ben. Nid yw digwyddiadau sydd drosodd yn cael eu rhestru.",
