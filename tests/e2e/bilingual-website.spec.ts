@@ -124,3 +124,25 @@ test("the English business website and forms are unchanged", async ({
   await page.goto("/search?q=heating");
   await expect(page.getByText(/results? for/)).toBeVisible();
 });
+
+test("the Welsh business page words its category and contact buttons in Welsh", async ({
+  context,
+  page,
+  baseURL,
+}) => {
+  await context.addCookies([{ name: "ov-locale", value: "cy", url: baseURL! }]);
+  await page.goto("/b/cwm-coil-heating");
+  const content = page.locator("#business-content");
+  await expect(
+    content.getByText("Plymio a gwresogi", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    content.getByRole("link", { name: "Anfon ymholiad" }).first(),
+  ).toBeVisible();
+
+  // Pages with nothing to show are "not found", and their tab titles agree.
+  for (const path of ["gallery", "updates", "catalogue"]) {
+    await page.goto(`/b/cwm-coil-heating/${path}`);
+    await expect(page).toHaveTitle(/Busnes ddim ar gael/);
+  }
+});

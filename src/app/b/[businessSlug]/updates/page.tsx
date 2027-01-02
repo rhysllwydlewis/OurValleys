@@ -42,11 +42,23 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { businessSlug } = await params;
-  const [result, { t }] = await Promise.all([
+  const [result, { locale, t }] = await Promise.all([
     getPublishedBusinessBySlug(businessSlug),
     getTranslator(),
   ]);
-  if (result.state !== "ready") {
+  // The page is "not found" without updates, so the tab must not promise them.
+  const published =
+    result.state === "ready"
+      ? await listBusinessUpdates({
+          businessId: result.business.id,
+          locale,
+          limit: 1,
+        })
+      : null;
+  const empty = published
+    ? !published.unavailable && published.total === 0
+    : false;
+  if (result.state !== "ready" || empty) {
     return {
       title: t("site.page.metaUnavailable"),
       robots: { index: false, follow: false },
