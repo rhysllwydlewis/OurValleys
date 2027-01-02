@@ -39,7 +39,11 @@ export async function generateMetadata({
     getPublishedBusinessBySlug(businessSlug),
     getTranslator(),
   ]);
-  if (result.state !== "ready") {
+  // The page is "not found" without photos, so the tab must not promise them.
+  if (
+    result.state !== "ready" ||
+    (await listBusinessMedia(result.business.id)).gallery.length === 0
+  ) {
     return {
       title: t("site.page.metaUnavailable"),
       robots: { index: false, follow: false },

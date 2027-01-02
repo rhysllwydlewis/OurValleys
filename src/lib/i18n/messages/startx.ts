@@ -254,7 +254,7 @@ export const startxCy = {
   "startx.claim.notYoursCta": "Dechrau rhestriad ar wahân",
   "startx.claim.signInTitle": "Mewngofnodwch i anfon eich cais",
   "startx.claim.signInBody":
-    "Mae angen cyfrif arnoch fel y gwyddom ble i ateb. Mewngofnodwch neu crëwch gyfrif am ddim (mae’n cymryd munud), yna dychwelwch i’r dudalen hon i anfon eich cais.",
+    "Mae angen cyfrif arnoch fel y gwyddom ble i ateb. Mewngofnodwch, neu crëwch gyfrif am ddim a gwiriwch eich cyfeiriad e-bost. Yna dychwelwch i’r dudalen hon i anfon eich cais.",
   "startx.claim.signInCta": "Mewngofnodi",
   "startx.claim.registerCta": "Creu cyfrif am ddim",
   "startx.claim.reasonHint":

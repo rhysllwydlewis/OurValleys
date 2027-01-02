@@ -71,7 +71,12 @@ export async function generateMetadata({
     load(businessSlug),
     getTranslator(),
   ]);
-  if (result.state !== "ready" || !sections) {
+  // The page is "not found" with nothing listed, and the tab says the same.
+  if (
+    result.state !== "ready" ||
+    !sections ||
+    buildCatalogueIndex(localiseSections(sections, locale), filters).total === 0
+  ) {
     return {
       title: t("site.page.metaUnavailable"),
       robots: { index: false, follow: false },

@@ -35,7 +35,9 @@ import {
   faqPairs,
   publicExtraSections,
 } from "@/modules/businesses/extra-sections-model";
+import { localiseContactLabels } from "@/modules/businesses/contact-labels";
 import { listBusinessMedia } from "@/modules/businesses/media";
+import { listActiveCategories } from "@/modules/reference-data/categories";
 import { listBusinessUpdates } from "@/modules/businesses/public-updates";
 import { updateLimits } from "@/modules/businesses/updates-model";
 import { getPublicOpeningSchedule } from "@/modules/businesses/public-opening-schedule";
@@ -286,9 +288,16 @@ export default async function BusinessPage({
   const confirmedLabel = detailsFreshness.confirmedAt
     ? dateLabelFormatter.format(detailsFreshness.confirmedAt)
     : null;
+  const contacts = localiseContactLabels(operations.contacts, locale, t);
   const primaryContact =
-    operations.contacts.find((contact) => contact.isPrimary) ??
-    operations.contacts[0];
+    contacts.find((contact) => contact.isPrimary) ?? contacts[0];
+  // Only Welsh needs the stored category label; the projection carries English.
+  const categoryLabel =
+    locale === "cy"
+      ? (await listActiveCategories()).find(
+          (option) => option.slug === business.category.slug,
+        )?.welshLabel || undefined
+      : undefined;
   const primaryAction = primaryContact
     ? {
         label: primaryContact.label,
@@ -304,6 +313,7 @@ export default async function BusinessPage({
     operations: welshContent
       ? {
           ...operations,
+          contacts,
           offers: applyOfferWelshOverlay(
             operations.offers,
             welshContent.translation,
@@ -317,7 +327,7 @@ export default async function BusinessPage({
             welshContent.translation,
           ),
         }
-      : operations,
+      : { ...operations, contacts },
     attributes: business.attributes,
     locale,
     t,
@@ -341,6 +351,7 @@ export default async function BusinessPage({
       description={overlaid ? overlaid.value.description : business.description}
       welsh={overlaid?.welsh ?? null}
       category={business.category}
+      categoryLabel={categoryLabel}
       placeName={business.place.name}
       appearance={appearance}
       galleryHref={`/b/${business.slug}/gallery`}
@@ -462,7 +473,7 @@ export default async function BusinessPage({
             />
           </BusinessSiteTools>
           <RelatedBusinesses
-            categoryName={business.category.name}
+            categoryName={categoryLabel ?? business.category.name}
             businesses={relatedBusinesses}
           />
         </>

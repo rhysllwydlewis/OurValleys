@@ -42,6 +42,8 @@ export type GeneratedBusinessWebsiteProps = {
   projection: BusinessSiteProjection;
   description: string | null;
   category: { name: string; slug: string };
+  /** The category's name in the visitor's language, where one is stored. */
+  categoryLabel?: string;
   placeName: string | null;
   appearance: BusinessAppearanceConfig;
   media: BusinessMediaCollection;
@@ -91,6 +93,7 @@ export async function GeneratedBusinessWebsite({
   projection,
   description,
   category,
+  categoryLabel,
   placeName,
   appearance,
   media,
@@ -511,8 +514,11 @@ export async function GeneratedBusinessWebsite({
         <section className={styles.hero} aria-labelledby="business-title">
           <div className={styles.heroCopy}>
             <div className={styles.tagRow}>
-              <span className={styles.tag} lang={authoredLang}>
-                {category.name}
+              <span
+                className={styles.tag}
+                lang={categoryLabel ? undefined : authoredLang}
+              >
+                {categoryLabel ?? category.name}
               </span>
               {placeName ? (
                 <span className={joinClasses(styles.tag, styles.tagQuiet)}>
