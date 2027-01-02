@@ -2,7 +2,7 @@ import type { PolicySection } from "./privacy-policy";
 
 /**
  * The terms of use and the four shorter policies. The structure of the terms
- * follows the owner's Event Flow terms (VEXI, sole trader), with everything
+ * follows the owner's Event-Flow.co.uk terms (VEXI, sole trader), with everything
  * that does not exist on OurValleys left out: there is no marketplace, no
  * payment and no public reviews or forum here, so none is promised.
  * `docs/121-policy-set-evidence.md` traces each factual statement, and
